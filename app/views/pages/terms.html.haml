@@ -1,0 +1,28 @@
+- content_for :title, "Terms of Service | Uprising Software"
+- content_for :meta_description, "Terms of service for Uprising Software's AI-enhanced development consulting services."
+
+%section.section.pt-8
+  .section__container
+    .max-w-4xl.mx-auto
+      .section__header.text-center.mb-12
+        %h1.text-4xl.sm:text-5xl.font-bold.text-white.mb-6
+          Terms of Service
+        %p.text-lg.text-gray-400
+          Last updated: #{Date.current.strftime("%B %d, %Y")}
+
+      .prose.prose-invert.max-w-none{data: {testid: "terms-content"}}
+        %h2 Service Agreement
+        %p
+          By engaging our AI-enhanced development services, you agree to these terms and conditions.
+
+        %h2 Project Scope
+        %p
+          Project deliverables, timelines, and specifications will be defined in separate project agreements.
+
+        %h2 Intellectual Property
+        %p
+          Upon full payment, you retain ownership of custom code developed specifically for your project.
+
+        %h2 Contact Information
+        %p
+          For questions about these terms, contact us at hello@uprisingsoftware.com.

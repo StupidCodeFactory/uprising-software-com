@@ -1,0 +1,291 @@
+- content_for :title, "Case Studies - Client Success Stories | Uprising Software"
+- content_for :meta_description, "Discover how we've helped companies like Deliveroo, BP, and UK Government accelerate their development, reduce costs, and scale efficiently with AI-enhanced software development."
+
+%section.section.pt-8
+  .section__container
+    .section__header.text-center.mb-16
+      %h1.text-4xl.sm:text-5xl.font-bold.text-white.mb-6
+        Client
+        %span.text-gradient Success Stories
+      %p.text-lg.sm:text-xl.text-gray-300.max-w-3xl.mx-auto
+        Discover how we've helped companies accelerate their development, reduce costs, and scale efficiently with our AI-enhanced methodology.
+
+/ Stats Overview
+%section.section.py-0.mb-8
+  .section__container
+    .stats-overview.grid.grid-cols-2.md:grid-cols-4.gap-8.text-center
+      .stat-item.card.p-6
+        .stat-item__number.text-3xl.font-bold.text-blue-400.mb-2
+          50+
+        .stat-item__label.text-gray-400.text-sm.uppercase.tracking-wide
+          Projects Delivered
+      .stat-item.card.p-6
+        .stat-item__number.text-3xl.font-bold.text-green-400.mb-2
+          £5M+
+        .stat-item__label.text-gray-400.text-sm.uppercase.tracking-wide
+          Cost Savings Generated
+      .stat-item.card.p-6
+        .stat-item__number.text-3xl.font-bold.text-purple-400.mb-2
+          3x
+        .stat-item__label.text-gray-400.text-sm.uppercase.tracking-wide
+          Average Speed Improvement
+      .stat-item.card.p-6
+        .stat-item__number.text-3xl.font-bold.text-orange-400.mb-2
+          99.9%
+        .stat-item__label.text-gray-400.text-sm.uppercase.tracking-wide
+          Uptime Achieved
+
+/ Featured Case Studies
+%section.section.py-0
+  .section__container
+    .case-studies-grid.space-y-16
+      
+      / Deliveroo Case Study
+      .case-study.featured-case-study{data: {testid: "featured-case-study-deliveroo"}}
+        .case-study__container.card--featured.overflow-hidden
+          .grid.grid-cols-1.lg:grid-cols-2.gap-0
+            .case-study__image.h-64.lg:h-auto.bg-gradient-to-br.from-green-600.to-green-800.flex.items-center.justify-center.p-8
+              %img.max-w-full.max-h-full.object-contain{src: "/case-studies/deliveroo-logo.svg", alt: "Deliveroo"}
+            
+            .case-study__content.p-8.lg:p-12.flex.flex-col.justify-center
+              .case-study__header.mb-6
+                %span.case-study__category.inline-block.text-xs.font-semibold.text-green-400.uppercase.tracking-wide.mb-2
+                  Performance Optimization
+                %h2.case-study__title.text-2xl.lg:text-3xl.font-bold.text-white.mb-4
+                  Deliveroo: Scaling to 10M+ Daily Orders
+                %p.case-study__excerpt.text-gray-300.text-lg
+                  How we optimized Deliveroo's order processing system to handle 10M+ daily orders with 40% improved performance and 60% reduced infrastructure costs.
+              
+              .case-study__stats.grid.grid-cols-3.gap-4.mb-6
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-green-400
+                    40%
+                  .stat__label.text-xs.text-gray-400
+                    Performance Boost
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-blue-400
+                    60%
+                  .stat__label.text-xs.text-gray-400
+                    Cost Reduction
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-purple-400
+                    10M+
+                  .stat__label.text-xs.text-gray-400
+                    Daily Orders
+              
+              = link_to "Read Full Case Study", case_study_path("deliveroo-scaling"), class: "btn-primary w-full sm:w-auto", data: {testid: "case-study-cta-deliveroo"}
+
+      / BP Case Study
+      .case-study.featured-case-study{data: {testid: "featured-case-study-bp"}}
+        .case-study__container.card--featured.overflow-hidden
+          .grid.grid-cols-1.lg:grid-cols-2.gap-0
+            .case-study__content.p-8.lg:p-12.flex.flex-col.justify-center.order-2.lg:order-1
+              .case-study__header.mb-6
+                %span.case-study__category.inline-block.text-xs.font-semibold.text-blue-400.uppercase.tracking-wide.mb-2
+                  Code Modernization
+                %h2.case-study__title.text-2xl.lg:text-3xl.font-bold.text-white.mb-4
+                  BP: Enterprise Code Review & Modernization
+                %p.case-study__excerpt.text-gray-300.text-lg
+                  Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60% and improving security compliance.
+              
+              .case-study__stats.grid.grid-cols-3.gap-4.mb-6
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-blue-400
+                    60%
+                  .stat__label.text-xs.text-gray-400
+                    Debt Reduction
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-green-400
+                    50%
+                  .stat__label.text-xs.text-gray-400
+                    Faster Deployments
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-purple-400
+                    100%
+                  .stat__label.text-xs.text-gray-400
+                    Security Compliance
+              
+              = link_to "Read Full Case Study", case_study_path("bp-code-review"), class: "btn-primary w-full sm:w-auto", data: {testid: "case-study-cta-bp"}
+            
+            .case-study__image.h-64.lg:h-auto.bg-gradient-to-br.from-blue-600.to-blue-800.flex.items-center.justify-center.p-8.order-1.lg:order-2
+              %img.max-w-full.max-h-full.object-contain{src: "/case-studies/bp-logo.svg", alt: "BP"}
+
+      / UK Government Case Study
+      .case-study.featured-case-study{data: {testid: "featured-case-study-uk-government"}}
+        .case-study__container.card--featured.overflow-hidden
+          .grid.grid-cols-1.lg:grid-cols-2.gap-0
+            .case-study__image.h-64.lg:h-auto.bg-gradient-to-br.from-purple-600.to-purple-800.flex.items-center.justify-center.p-8
+              %img.max-w-full.max-h-full.object-contain{src: "/case-studies/uk-government-logo.svg", alt: "UK Government"}
+            
+            .case-study__content.p-8.lg:p-12.flex.flex-col.justify-center
+              .case-study__header.mb-6
+                %span.case-study__category.inline-block.text-xs.font-semibold.text-purple-400.uppercase.tracking-wide.mb-2
+                  Digital Transformation
+                %h2.case-study__title.text-2xl.lg:text-3xl.font-bold.text-white.mb-4
+                  UK Government: Digital Transformation
+                %p.case-study__excerpt.text-gray-300.text-lg
+                  Modernized legacy government systems to improve citizen services, reduce operational costs by 50%, and enhance security compliance.
+              
+              .case-study__stats.grid.grid-cols-3.gap-4.mb-6
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-purple-400
+                    50%
+                  .stat__label.text-xs.text-gray-400
+                    Cost Reduction
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-green-400
+                    80%
+                  .stat__label.text-xs.text-gray-400
+                    Faster Processing
+                .stat.text-center
+                  .stat__number.text-2xl.font-bold.text-blue-400
+                    2M+
+                  .stat__label.text-xs.text-gray-400
+                    Citizens Served
+              
+              = link_to "Read Full Case Study", case_study_path("uk-government-transformation"), class: "btn-primary w-full sm:w-auto", data: {testid: "case-study-cta-uk-government"}
+
+/ Additional Case Studies Grid
+%section.section{class: "bg-gray-900/30"}
+  .section__container
+    .section__header.text-center.mb-12
+      %h2.text-3xl.font-bold.text-white.mb-4
+        More Success Stories
+      %p.text-lg.text-gray-400
+        Explore how we've helped companies across different industries and scales.
+
+    .additional-case-studies.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
+      
+      .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-fintech-startup"}}
+        .case-study-card__image.h-48.bg-gradient-to-br.from-red-600.to-red-800.flex.items-center.justify-center
+          %img.w-24.h-24.object-contain{src: "/case-studies/startup-logo.svg", alt: "FinTech Startup"}
+        .card__body
+          %span.case-study-card__category.inline-block.text-xs.font-semibold.text-red-400.uppercase.tracking-wide.mb-2
+            MVP Development
+          %h3.case-study-card__title.text-xl.font-semibold.text-white.mb-3
+            FinTech Startup: MVP to Series A
+          %p.case-study-card__excerpt.text-gray-400.mb-4
+            Built production-ready MVP in 6 weeks, helping secure £2M Series A funding.
+          .case-study-card__stats.flex.justify-between.items-center.mb-4
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-red-400
+                6 weeks
+              .stat__label.text-xs.text-gray-500
+                to MVP
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-green-400
+                £2M
+              .stat__label.text-xs.text-gray-500
+                Funding Raised
+          = link_to "Coming Soon", "#", class: "btn-outline w-full justify-center opacity-50 cursor-not-allowed", data: {testid: "case-study-cta-fintech-startup"}
+
+      .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-ecommerce-platform"}}
+        .case-study-card__image.h-48.bg-gradient-to-br.from-indigo-600.to-indigo-800.flex.items-center.justify-center
+          %img.w-24.h-24.object-contain{src: "/case-studies/ecommerce-logo.svg", alt: "E-commerce Platform"}
+        .card__body
+          %span.case-study-card__category.inline-block.text-xs.font-semibold.text-indigo-400.uppercase.tracking-wide.mb-2
+            Platform Migration
+          %h3.case-study-card__title.text-xl.font-semibold.text-white.mb-3
+            E-commerce Platform: Zero-Downtime Migration
+          %p.case-study-card__excerpt.text-gray-400.mb-4
+            Migrated high-traffic e-commerce platform with zero downtime and 3x performance improvement.
+          .case-study-card__stats.flex.justify-between.items-center.mb-4
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-indigo-400
+                0 min
+              .stat__label.text-xs.text-gray-500
+                Downtime
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-green-400
+                3x
+              .stat__label.text-xs.text-gray-500
+                Performance
+          = link_to "Coming Soon", "#", class: "btn-outline w-full justify-center opacity-50 cursor-not-allowed", data: {testid: "case-study-cta-ecommerce-platform"}
+
+      .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-healthcare-provider"}}
+        .case-study-card__image.h-48.bg-gradient-to-br.from-teal-600.to-teal-800.flex.items-center.justify-center
+          %img.w-24.h-24.object-contain{src: "/case-studies/healthcare-logo.svg", alt: "Healthcare Provider"}
+        .card__body
+          %span.case-study-card__category.inline-block.text-xs.font-semibold.text-teal-400.uppercase.tracking-wide.mb-2
+            Compliance & Security
+          %h3.case-study-card__title.text-xl.font-semibold.text-white.mb-3
+            Healthcare Provider: HIPAA Compliance
+          %p.case-study-card__excerpt.text-gray-400.mb-4
+            Implemented HIPAA-compliant patient management system with end-to-end encryption.
+          .case-study-card__stats.flex.justify-between.items-center.mb-4
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-teal-400
+                100%
+              .stat__label.text-xs.text-gray-500
+                HIPAA Compliant
+            .stat.text-center
+              .stat__number.text-lg.font-bold.text-blue-400
+                50K+
+              .stat__label.text-xs.text-gray-500
+                Patients
+          = link_to "Coming Soon", "#", class: "btn-outline w-full justify-center opacity-50 cursor-not-allowed", data: {testid: "case-study-cta-healthcare-provider"}
+
+/ Testimonials Section
+%section.section
+  .section__container
+    .section__header.text-center.mb-12
+      %h2.text-3xl.font-bold.text-white.mb-4
+        What Our Clients Say
+      %p.text-lg.text-gray-400
+        Hear from the teams we've worked with about their experience.
+
+    .testimonials-grid.grid.grid-cols-1.lg:grid-cols-2.gap-8
+      .testimonial.card.p-8{data: {testid: "testimonial-deliveroo"}}
+        .testimonial__content.mb-6
+          %blockquote.text-lg.text-gray-300.italic
+            "Uprising Software transformed our development process. Their AI-enhanced approach delivered results 3x faster than our previous team, and the code quality was exceptional."
+        .testimonial__author.flex.items-center
+          .testimonial__avatar.w-12.h-12.bg-gradient-to-br.from-green-600.to-green-800.rounded-full.flex.items-center.justify-center.mr-4
+            %span.text-white.font-bold.text-lg D
+          .testimonial__info
+            %p.text-white.font-semibold David Thompson
+            %p.text-gray-400.text-sm CTO, Deliveroo
+
+      .testimonial.card.p-8{data: {testid: "testimonial-bp"}}
+        .testimonial__content.mb-6
+          %blockquote.text-lg.text-gray-300.italic
+            "The technical expertise and professionalism shown during our code modernization project was outstanding. They reduced our technical debt significantly while maintaining business continuity."
+        .testimonial__author.flex.items-center
+          .testimonial__avatar.w-12.h-12.bg-gradient-to-br.from-blue-600.to-blue-800.rounded-full.flex.items-center.justify-center.mr-4
+            %span.text-white.font-bold.text-lg S
+          .testimonial__info
+            %p.text-white.font-semibold Sarah Mitchell
+            %p.text-gray-400.text-sm Head of Engineering, BP
+
+      .testimonial.card.p-8{data: {testid: "testimonial-uk-government"}}
+        .testimonial__content.mb-6
+          %blockquote.text-lg.text-gray-300.italic
+            "Working with Uprising Software on our digital transformation was a game-changer. They brought modern practices to our legacy systems while ensuring security and compliance."
+        .testimonial__author.flex.items-center
+          .testimonial__avatar.w-12.h-12.bg-gradient-to-br.from-purple-600.to-purple-800.rounded-full.flex.items-center.justify-center.mr-4
+            %span.text-white.font-bold.text-lg J
+          .testimonial__info
+            %p.text-white.font-semibold James Wilson
+            %p.text-gray-400.text-sm Digital Director, UK Government
+
+      .testimonial.card.p-8{data: {testid: "testimonial-fintech-startup"}}
+        .testimonial__content.mb-6
+          %blockquote.text-lg.text-gray-300.italic
+            "From concept to Series A in 6 months. Their rapid prototyping approach and technical excellence gave us the confidence to scale quickly and secure funding."
+        .testimonial__author.flex.items-center
+          .testimonial__avatar.w-12.h-12.bg-gradient-to-br.from-red-600.to-red-800.rounded-full.flex.items-center.justify-center.mr-4
+            %span.text-white.font-bold.text-lg M
+          .testimonial__info
+            %p.text-white.font-semibold Maria Rodriguez
+            %p.text-gray-400.text-sm CEO, FinTech Startup
+
+/ CTA Section
+%section.section{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
+  .section__container.text-center
+    %h2.text-3xl.sm:text-4xl.font-bold.text-white.mb-6
+      Ready to Be Our Next Success Story?
+    %p.text-lg.text-gray-300.mb-8.max-w-2xl.mx-auto
+      Join innovative companies that have accelerated their development and achieved their goals with our AI-enhanced methodology.
+    .cta-buttons.flex.flex-col.sm:flex-row.gap-4.justify-center.items-center
+      = link_to "Start Your Project", contact_path, class: "btn-primary text-lg px-8 py-4 glow", data: {testid: "case-studies-cta-start-project"}
+      = link_to "Schedule Discovery Call", contact_path, class: "btn-outline text-lg px-8 py-4", data: {testid: "case-studies-cta-schedule-call"}

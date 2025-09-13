@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+@layer base {
+  :root {
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-secondary: #6b7280;
+    --color-accent: #10b981;
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center px-6 py-3 border border-gray-600 text-sm font-medium rounded-lg text-gray-300 bg-transparent hover:bg-gray-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all duration-200;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center px-6 py-3 border-2 border-blue-600 text-sm font-medium rounded-lg text-blue-600 bg-transparent hover:bg-blue-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl shadow-xl transition-all duration-300 hover:shadow-2xl hover:border-gray-700;
+  }
+  
+  .form-input {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 transition-colors duration-200;
+  }
+  
+  .form-textarea {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 transition-colors duration-200 resize-none;
+  }
+  
+  .form-select {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+  
+  /* Hero Section Styles */
+  .hero {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
+  }
+  
+  .hero__background {
+    @apply absolute inset-0 bg-black/40;
+  }
+  
+  .hero__content {
+    @apply relative z-10 text-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .hero__title {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight;
+  }
+  
+  .hero__subtitle {
+    @apply text-lg sm:text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed;
+  }
+  
+  .hero__cta {
+    @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+  
+  .glow {
+    @apply shadow-lg hover:shadow-xl;
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+  }
+  
+  /* Section Styles */
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  
+  .section__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section__header {
+    @apply text-center mb-12 lg:mb-16;
+  }
+  
+  .section__title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4;
+  }
+  
+  .section__subtitle {
+    @apply text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto;
+  }
+  
+  /* Service Card Styles */
+  .services-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12;
+  }
+  
+  .service-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-8 hover:border-gray-700 transition-all duration-300 hover:transform hover:scale-105 hover:shadow-xl group;
+  }
+  
+  .service-card__icon {
+    @apply w-16 h-16 mx-auto mb-6 p-4 bg-blue-600/20 rounded-xl group-hover:bg-blue-600/30 transition-colors duration-300;
+  }
+  
+  .service-card__icon svg {
+    @apply w-full h-full text-blue-400 group-hover:text-blue-300 transition-colors duration-300;
+  }
+  
+  .service-card__title {
+    @apply text-xl font-semibold text-white mb-4 text-center;
+  }
+  
+  .service-card__description {
+    @apply text-gray-400 mb-6 text-center leading-relaxed;
+  }
+  
+  .service-card .btn-outline {
+    @apply w-full justify-center;
+  }
+  
+  /* Client Logos */
+  .client-logos {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-60;
+  }
+  
+  .client-logo {
+    @apply flex items-center justify-center h-16;
+  }
+  
+  /* Process Steps */
+  .process-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-8 mt-12;
+  }
+  
+  .process-step {
+    @apply text-center;
+  }
+  
+  .process-step__number {
+    @apply w-12 h-12 mx-auto mb-6 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl;
+  }
+  
+  /* Stats Grid */
+  .stats-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-8 text-center;
+  }
+  
+  .stat__number {
+    @apply text-4xl font-bold text-white mb-2;
+  }
+  
+  .stat__label {
+    @apply text-gray-400 text-sm uppercase tracking-wide;
+  }
+  
+  /* Case Study Cards */
+  .case-studies-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+  
+  .case-study-card {
+    @apply card overflow-hidden group;
+  }
+  
+  .case-study-card__image {
+    @apply h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center;
+  }
+  
+  .card__body {
+    @apply p-6;
+  }
+  
+  .case-study-card__meta {
+    @apply flex items-center justify-between;
+  }
+  
+  /* Blog Cards */
+  .blog-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+  
+  .blog-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-all duration-300 hover:shadow-xl;
+  }
+  
+  .blog-card__image {
+    @apply h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center;
+  }
+  
+  .blog-card__content {
+    @apply p-6;
+  }
+  
+  .blog-card__category {
+    @apply text-blue-400 text-sm font-medium uppercase tracking-wide mb-2;
+  }
+  
+  .blog-card__title {
+    @apply text-xl font-semibold text-white mb-3;
+  }
+  
+  .blog-card__excerpt {
+    @apply text-gray-400 mb-4 leading-relaxed;
+  }
+  
+  .blog-card__meta {
+    @apply flex items-center text-sm text-gray-500;
+  }
+  
+  /* CTA Buttons */
+  .cta-buttons {
+    @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+  }
+}

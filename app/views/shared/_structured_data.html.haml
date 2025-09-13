@@ -1,0 +1,61 @@
+-# Structured Data (JSON-LD) for SEO
+- if @structured_data
+  %script{type: "application/ld+json"}
+    = @structured_data.html_safe
+
+- if @breadcrumb_data
+  %script{type: "application/ld+json"}
+    = @breadcrumb_data.html_safe
+
+-# Default Organization Schema (always include on all pages)
+- unless @structured_data
+  %script{type: "application/ld+json"}
+    = raw({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Uprising Software",
+      "url": root_url,
+      "logo": {
+        "@type": "ImageObject",
+        "url": "#{root_url}icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "AI-enhanced software development consultancy specializing in Rails applications, rapid prototyping, and technical architecture.",
+      "foundingDate": "2024",
+      "founder": {
+        "@type": "Person",
+        "name": "Uprising Software Team"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "url": contact_url,
+        "availableLanguage": ["English"],
+        "areaServed": ["Spain", "United Kingdom", "Remote"]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": ["ES", "GB"],
+        "addressLocality": "Remote"
+      },
+      "serviceType": [
+        "AI Software Development",
+        "Rails Consulting",
+        "Technical Architecture",
+        "MVP Development",
+        "Code Modernization",
+        "Performance Optimization"
+      ],
+      "sameAs": [
+        "https://linkedin.com/company/uprising-software",
+        "https://github.com/uprising-software"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "50",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }.to_json)

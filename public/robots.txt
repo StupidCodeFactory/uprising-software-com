@@ -1,0 +1,87 @@
+# Uprising Software - AI-Enhanced Software Development
+# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+
+# Allow all well-behaved web crawlers
+User-agent: *
+Allow: /
+
+# Specific rules for major search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+# Block access to admin areas and sensitive paths
+Disallow: /admin/
+Disallow: /admin*
+Disallow: /admin
+Disallow: /users/
+Disallow: /rails/
+Disallow: /cable/
+
+# Block access to system and development files
+Disallow: /*.json$
+Disallow: /assets/config/
+Disallow: /tmp/
+Disallow: /log/
+Disallow: /config/
+Disallow: /bin/
+Disallow: /vendor/
+Disallow: /.env*
+Disallow: /Dockerfile*
+Disallow: /docker-compose*
+
+# Block access to development and testing endpoints
+Disallow: /test/
+Disallow: /spec/
+Disallow: /rspec/
+Disallow: /debug/
+
+# Block search and filter parameters that create duplicate content
+Disallow: /*?utm_*
+Disallow: /*&utm_*
+Disallow: /*?ref=*
+Disallow: /*&ref=*
+Disallow: /*?sort=*
+Disallow: /*&sort=*
+Disallow: /*?page=*
+Disallow: /*&page=*
+
+# Allow important query parameters for blog categories
+Allow: /insights?category=*
+
+# Block common unwanted bot patterns
+User-agent: CCBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+# Sitemap location
+Sitemap: https://uprisingsoftware.com/sitemap.xml
+
+# Additional sitemaps
+Sitemap: https://uprisingsoftware.com/sitemap_index.xml
+
+# Crawl delay for all other bots
+User-agent: *
+Crawl-delay: 10

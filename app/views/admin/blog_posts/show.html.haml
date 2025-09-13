@@ -1,0 +1,79 @@
+- content_for :title, @blog_post.title
+
+.max-w-4xl.mx-auto.px-4.sm:px-6.lg:px-8.py-8
+  .mb-8
+    .flex.items-center.justify-between
+      %div
+        %h1.text-3xl.font-bold.text-gray-900= @blog_post.title
+        .mt-2.flex.items-center.space-x-4.text-sm.text-gray-600
+          %span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-blue-100.text-blue-800
+            = blog_post_category_label(@blog_post.category)
+          
+          %span.flex.items-center
+            - case @blog_post.status
+            - when 'published'
+              .w-2.h-2.bg-green-400.rounded-full.mr-2
+              Published
+            - when 'draft'
+              .w-2.h-2.bg-yellow-400.rounded-full.mr-2
+              Draft
+            - else
+              .w-2.h-2.bg-gray-400.rounded-full.mr-2
+              Archived
+          
+          - if @blog_post.published_at
+            %span= @blog_post.published_at.strftime("%B %d, %Y")
+          
+          %span
+            = pluralize(@blog_post.views_count, 'view')
+          
+          %span
+            = reading_time_text(@blog_post.reading_time)
+      
+      .flex.items-center.space-x-4
+        - if @blog_post.published?
+          = link_to blog_post_path(@blog_post), 
+            target: "_blank",
+            class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700" do
+            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+              %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
+            View Live
+        
+        = link_to edit_admin_blog_post_path(@blog_post), 
+          class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700" do
+          %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+            %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }
+          Edit Post
+        
+        = link_to admin_blog_posts_path, 
+          class: "inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" do
+          Back to Posts
+
+  / SEO Metadata Review
+  - if @blog_post.seo_metadata.present?
+    .bg-blue-50.border.border-blue-200.rounded-lg.p-6.mb-8
+      %h3.text-lg.font-medium.text-blue-800.mb-4 SEO Metadata
+      .grid.grid-cols-1.md:grid-cols-2.gap-6
+        %div
+          %h4.text-sm.font-medium.text-blue-700 SEO Title
+          %p.text-sm.text-gray-700.mt-1= @blog_post.seo_title
+        
+        %div
+          %h4.text-sm.font-medium.text-blue-700 Meta Description
+          %p.text-sm.text-gray-700.mt-1= @blog_post.seo_description
+        
+        - if @blog_post.seo_keywords.any?
+          .md:col-span-2
+            %h4.text-sm.font-medium.text-blue-700 Keywords
+            .flex.flex-wrap.gap-2.mt-1
+              - @blog_post.seo_keywords.each do |keyword|
+                %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-blue-100.text-blue-800
+                  = keyword
+
+  / Content Preview
+  .bg-white.shadow.rounded-lg.overflow-hidden
+    .px-6.py-4.border-b.border-gray-200.bg-gray-50
+      %h3.text-lg.font-medium.text-gray-800 Content Preview
+    
+    .p-6
+      = render 'admin/blog_posts/preview_content', blog_post: @blog_post

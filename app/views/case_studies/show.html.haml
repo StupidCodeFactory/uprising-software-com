@@ -1,0 +1,46 @@
+- content_for :title, "#{@case_study.title} - Case Study | Uprising Software"
+- content_for :meta_description, @case_study.excerpt
+
+%section.section.pt-8
+  .section__container
+    .max-w-4xl.mx-auto
+      
+      / Case Study Header
+      .section__header.text-center.mb-12
+        %h1.text-4xl.sm:text-5xl.font-bold.text-white.mb-6{data: {testid: "case-study-title"}}
+          = @case_study.title
+        %p.text-lg.sm:text-xl.text-gray-400.mb-8{data: {testid: "case-study-excerpt"}}
+          = @case_study.excerpt
+
+      / Case Study Content
+      .case-study-content.prose.prose-invert.max-w-none.mb-12{data: {testid: "case-study-content"}}
+        = raw @case_study.content
+
+      / Metrics Section
+      - if @case_study.metrics.present?
+        .metrics-section.card.p-8.mb-12{data: {testid: "case-study-metrics"}}
+          %h3.text-2xl.font-bold.text-white.mb-6.text-center Key Results
+          .grid.grid-cols-1.md:grid-cols-3.gap-8
+            - @case_study.metrics.each do |metric|
+              .metric-item.text-center
+                .metric-value.text-3xl.font-bold.text-blue-400.mb-2
+                  = metric['value']
+                .metric-label.text-gray-400
+                  = metric['label']
+
+      / Technologies Used
+      - if @case_study.technologies.present?
+        .technologies-section.mb-12{data: {testid: "case-study-technologies"}}
+          %h3.text-2xl.font-bold.text-white.mb-6 Technologies Used
+          .flex.flex-wrap.gap-3
+            - @case_study.technologies.each do |tech|
+              .technology-tag.px-4.py-2{class: "bg-gray-800 text-blue-400 rounded-full"}
+                = tech
+
+      / CTA Section
+      .cta-section.text-center
+        %h3.text-2xl.font-bold.text-white.mb-4
+          Ready to achieve similar results?
+        %p.text-lg.text-gray-400.mb-6
+          Let's discuss how our AI-enhanced development can accelerate your project.
+        = link_to "Start Your Project", contact_path, class: "btn-primary"

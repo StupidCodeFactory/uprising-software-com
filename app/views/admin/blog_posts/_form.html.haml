@@ -1,0 +1,155 @@
+= turbo_frame_tag "blog-post-form" do
+  .grid.grid-cols-1.lg:grid-cols-2.gap-8.h-screen.overflow-hidden
+    / Left Panel - Form
+    .bg-white.shadow.rounded-lg.p-6.overflow-y-auto
+      = form_with model: [:admin, blog_post], 
+        local: false, 
+        data: { 
+          controller: "autosave lexxy-editor",
+          autosave_url_value: blog_post.persisted? ? admin_blog_post_path(blog_post) : admin_blog_posts_path,
+          lexxy_editor_preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#"
+        } do |form|
+        
+        .space-y-6
+          / Title
+          .form-group
+            = form.label :title, class: "block text-sm font-medium text-gray-700 mb-2"
+            = form.text_field :title, 
+              class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+              placeholder: "Enter your blog post title...",
+              data: { autosave_target: "field" }
+            - if blog_post.errors[:title].any?
+              .text-red-500.text-sm.mt-1= blog_post.errors[:title].first
+          
+          / Category
+          .form-group
+            = form.label :category, class: "block text-sm font-medium text-gray-700 mb-2"
+            = form.select :category, 
+              options_for_select([
+                ['AI in Software Development', 'ai-in-software-development'],
+                ['Technical Deep Dives', 'technical-deep-dives'],
+                ['Industry Best Practices', 'industry-best-practices'],
+                ['Client Success Stories', 'client-success-stories']
+              ], blog_post.category),
+              { prompt: 'Select a category...' },
+              { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+            - if blog_post.errors[:category].any?
+              .text-red-500.text-sm.mt-1= blog_post.errors[:category].first
+          
+          / Content Editor
+          .form-group
+            = form.label :content, class: "block text-sm font-medium text-gray-700 mb-2"
+            .lexxy-editor-container.border.border-gray-300.rounded-md.overflow-hidden
+              = form.rich_text_area :content,
+                placeholder: "Start writing your blog post...",
+                class: "min-h-[500px]",
+                data: { 
+                  autosave_target: "field",
+                  lexxy_editor_target: "editor",
+                  action: "input->preview#update keyup->autosave#scheduleAutosave",
+                  preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#"
+                }
+            - if blog_post.errors[:content].any?
+              .text-red-500.text-sm.mt-1= blog_post.errors[:content].first
+          
+          / Excerpt
+          .form-group
+            = form.label :excerpt, class: "block text-sm font-medium text-gray-700 mb-2"
+            = form.text_area :excerpt, 
+              rows: 3,
+              class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+              placeholder: "Brief summary of your post (optional - will be auto-generated if left blank)...",
+              data: { autosave_target: "field" }
+            .text-gray-500.text-sm.mt-1 Character count: #{blog_post.excerpt&.length || 0}/500
+            - if blog_post.errors[:excerpt].any?
+              .text-red-500.text-sm.mt-1= blog_post.errors[:excerpt].first
+          
+          / SEO Section
+          .bg-gray-50.p-4.rounded-lg
+            %h3.text-lg.font-medium.text-gray-800.mb-4 SEO Settings
+            .space-y-4
+              .form-group
+                = label_tag 'blog_post[seo_metadata][title]', 'SEO Title', class: "block text-sm font-medium text-gray-700 mb-2"
+                = text_field_tag 'blog_post[seo_metadata][title]', 
+                  blog_post.seo_metadata&.dig('title'),
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+                  placeholder: "Optimized title for search engines (60 characters max)",
+                  maxlength: 60
+                .text-gray-500.text-sm.mt-1= "#{blog_post.seo_metadata&.dig('title')&.length || 0}/60 characters"
+              
+              .form-group
+                = label_tag 'blog_post[seo_metadata][description]', 'Meta Description', class: "block text-sm font-medium text-gray-700 mb-2"
+                = text_area_tag 'blog_post[seo_metadata][description]', 
+                  blog_post.seo_metadata&.dig('description'),
+                  rows: 3,
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+                  placeholder: "Brief description for search results (160 characters max)",
+                  maxlength: 160
+                .text-gray-500.text-sm.mt-1= "#{blog_post.seo_metadata&.dig('description')&.length || 0}/160 characters"
+              
+              .form-group
+                = label_tag 'blog_post[seo_metadata][keywords]', 'Keywords', class: "block text-sm font-medium text-gray-700 mb-2"
+                = text_field_tag 'blog_post[seo_metadata][keywords]', 
+                  (blog_post.seo_metadata&.dig('keywords') || []).join(', '),
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+                  placeholder: "Comma-separated keywords (e.g., rails, ruby, development)"
+          
+          / Featured Image
+          .form-group
+            = form.label :featured_image, class: "block text-sm font-medium text-gray-700 mb-2"
+            = form.url_field :featured_image,
+              class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
+              placeholder: "URL to featured image...",
+              data: { autosave_target: "field" }
+            .text-gray-500.text-sm.mt-1 Enter the URL of your featured image
+          
+          / Status and Publishing
+          .bg-blue-50.p-4.rounded-lg
+            %h3.text-lg.font-medium.text-gray-800.mb-4 Publishing Options
+            .grid.grid-cols-1.md:grid-cols-2.gap-4
+              .form-group
+                = form.label :status, class: "block text-sm font-medium text-gray-700 mb-2"
+                = form.select :status,
+                  options_for_select([
+                    ['Draft', 'draft'],
+                    ['Published', 'published'],
+                    ['Archived', 'archived']
+                  ], blog_post.status),
+                  {},
+                  { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+              
+              .form-group
+                = form.label :published_at, class: "block text-sm font-medium text-gray-700 mb-2"
+                = form.datetime_local_field :published_at,
+                  value: blog_post.published_at&.strftime("%Y-%m-%dT%H:%M"),
+                  class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                .text-gray-500.text-sm.mt-1 Leave blank to publish immediately
+          
+          / Auto-save status
+          .flex.items-center.justify-between.pt-4.border-t.border-gray-200
+            .text-sm.text-gray-600{ data: { autosave_target: "status" } }
+              Last saved: Never
+            .flex.space-x-3
+              = button_tag "Save Draft", 
+                type: "submit", 
+                name: "commit", 
+                value: "draft",
+                class: "px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
+              
+              = button_tag blog_post.persisted? ? "Update Post" : "Create Post", 
+                type: "submit", 
+                class: "px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    
+    / Right Panel - Live Preview
+    .bg-white.shadow.rounded-lg.overflow-hidden{ data: { controller: "preview" } }
+      .bg-gray-100.px-6.py-3.border-b.border-gray-200
+        %h3.text-lg.font-medium.text-gray-800 Live Preview
+      
+      = turbo_frame_tag "blog-post-preview", class: "h-full overflow-y-auto" do
+        .p-6.min-h-full.bg-white
+          - if blog_post.title.present? || blog_post.content.present?
+            = render 'admin/blog_posts/preview_content', blog_post: blog_post
+          - else
+            .text-center.text-gray-500.pt-16
+              %p.text-lg Start writing to see a live preview
+              %p.text-sm Your content will appear here as you type

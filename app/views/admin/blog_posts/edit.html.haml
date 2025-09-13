@@ -1,0 +1,25 @@
+- content_for :title, "Edit #{@blog_post.title}"
+
+.max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.py-8
+  .mb-8
+    .flex.items-center.justify-between
+      %div
+        %h1.text-3xl.font-bold.text-gray-900 Edit Blog Post
+        %p.mt-2.text-sm.text-gray-700= @blog_post.title
+      
+      .flex.items-center.space-x-4
+        - if @blog_post.published?
+          = link_to blog_post_path(@blog_post), 
+            target: "_blank",
+            class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" do
+            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+              %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
+            View Published
+        
+        = link_to admin_blog_posts_path, 
+          class: "inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
+          %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+            %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 19l-7-7m0 0l7-7m-7 7h18" }
+          Back to Posts
+
+  = render 'form', blog_post: @blog_post

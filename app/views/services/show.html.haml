@@ -1,0 +1,167 @@
+- content_for :title, "#{@service_title} | Uprising Software"
+- content_for :meta_description, @service_description
+
+%section.section.pt-8
+  .section__container
+    .max-w-4xl.mx-auto
+      / Breadcrumb
+      .breadcrumb.flex.items-center.space-x-2.text-sm.text-gray-400.mb-8
+        = link_to "Services", services_path, class: "hover:text-white transition-colors"
+        %span /
+        %span.text-white= @service_title
+
+      .service-hero.text-center.mb-16
+        .service-hero__icon.w-20.h-20.mx-auto.mb-6.bg-gradient-to-br.from-blue-600.to-purple-600.rounded-2xl.flex.items-center.justify-center
+          = raw @service_icon_svg
+        %h1.text-4xl.sm:text-5xl.font-bold.text-white.mb-6
+          = @service_title
+        %p.text-lg.sm:text-xl.text-gray-300.max-w-2xl.mx-auto.mb-8
+          = @service_description
+        .service-hero__stats.grid.grid-cols-1.sm:grid-cols-3.gap-6.mt-12
+          .stat.text-center
+            .stat__number.text-3xl.font-bold.text-blue-400.mb-2= @service_stat_1_number
+            .stat__label.text-gray-400.text-sm.uppercase.tracking-wide= @service_stat_1_label
+          .stat.text-center
+            .stat__number.text-3xl.font-bold.text-green-400.mb-2= @service_stat_2_number
+            .stat__label.text-gray-400.text-sm.uppercase.tracking-wide= @service_stat_2_label
+          .stat.text-center
+            .stat__number.text-3xl.font-bold.text-purple-400.mb-2= @service_stat_3_number
+            .stat__label.text-gray-400.text-sm.uppercase.tracking-wide= @service_stat_3_label
+
+/ Service Details
+%section.section.py-0
+  .section__container
+    .max-w-4xl.mx-auto
+      .grid.grid-cols-1.lg:grid-cols-3.gap-12
+
+        / Main Content
+        .lg:col-span-2
+          .service-content.space-y-8
+            / What's Included
+            .service-section.card.p-8
+              %h2.text-2xl.font-bold.text-white.mb-6
+                What's Included
+              %ul.space-y-4
+                - @service_features.each do |feature|
+                  %li.flex.items-start
+                    %svg.w-5.h-5.text-green-400.mt-0.5.mr-3.flex-shrink-0{fill: "currentColor", viewBox: "0 0 20 20"}
+                      %path{"fill-rule" => "evenodd", d: "M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z", "clip-rule" => "evenodd"}
+                    %span.text-gray-300= feature
+
+            / Process
+            .service-section.card.p-8
+              %h2.text-2xl.font-bold.text-white.mb-6
+                Our Process
+              .process-steps.space-y-6
+                - @service_process.each_with_index do |step, index|
+                  .process-step.flex.items-start
+                    .process-step__number.w-8.h-8.bg-blue-600.rounded-full.flex.items-center.justify-center.text-white.font-bold.text-sm.mr-4.flex-shrink-0.mt-1
+                      = index + 1
+                    .process-step__content
+                      %h3.text-lg.font-semibold.text-white.mb-2= step[:title]
+                      %p.text-gray-400= step[:description]
+
+            / Technologies
+            .service-section.card.p-8
+              %h2.text-2xl.font-bold.text-white.mb-6
+                Technologies We Use
+              .tech-grid.grid.grid-cols-2.sm:grid-cols-3.md:grid-cols-4.gap-4
+                - @service_technologies.each do |tech|
+                  .tech-item.flex.flex-col.items-center.p-4.bg-gray-800.rounded-lg.hover:bg-gray-700.transition-colors
+                    %img.w-8.h-8.mb-2{src: "/tech/#{tech[:slug]}.svg", alt: tech[:name]}
+                    %span.text-xs.text-gray-300.text-center= tech[:name]
+
+            / Case Study Preview
+            - if @related_case_study
+              .service-section.card.p-8
+                %h2.text-2xl.font-bold.text-white.mb-6
+                  Success Story
+                .case-study-preview.flex.flex-col.md:flex-row.items-start.space-y-4.md:space-y-0.md:space-x-6
+                  .case-study-preview__image.w-full.md:w-32.h-32.bg-gradient-to-br.from-blue-600.to-purple-600.rounded-lg.flex.items-center.justify-center.flex-shrink-0
+                    %img.w-full.h-full.object-cover.rounded-lg{src: @related_case_study[:image], alt: @related_case_study[:title]}
+                  .case-study-preview__content.flex-1
+                    %h3.text-xl.font-semibold.text-white.mb-2
+                      = @related_case_study[:title]
+                    %p.text-gray-400.mb-4
+                      = @related_case_study[:description]
+                    .case-study-preview__stats.flex.flex-wrap.gap-4.mb-4
+                      - @related_case_study[:stats].each do |stat|
+                        .stat-item.text-center
+                          .stat-item__number.text-lg.font-bold.text-blue-400= stat[:number]
+                          .stat-item__label.text-xs.text-gray-500= stat[:label]
+                    = link_to "Read Full Case Study", case_studies_path, class: "btn-outline"
+
+        / Sidebar
+        .lg:col-span-1
+          .service-sidebar.space-y-8
+            / Pricing Card
+            .pricing-card.card.p-6.text-center
+              %h3.text-xl.font-bold.text-white.mb-4
+                Get Started
+              .pricing-card__price.mb-4
+                %span.text-3xl.font-bold.text-blue-400= @service_price
+                - if @service_price_period
+                  %span.text-gray-400.text-sm= @service_price_period
+              %p.text-gray-400.text-sm.mb-6= @service_price_description
+              = link_to "Start Project", contact_path, class: "btn-primary w-full justify-center mb-4"
+              = link_to "Schedule Call", contact_path, class: "btn-secondary w-full justify-center text-sm"
+
+            / Timeline Card
+            .timeline-card.card.p-6
+              %h3.text-lg.font-semibold.text-white.mb-4
+                %svg.w-5.h-5.text-blue-400.inline.mr-2{fill: "none", stroke: "currentColor", viewBox: "0 0 24 24"}
+                  %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", d: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"}
+                Timeline
+              %ul.space-y-3
+                - @service_timeline.each do |milestone|
+                  %li.flex.justify-between.items-center
+                    %span.text-gray-300.text-sm= milestone[:phase]
+                    %span.text-blue-400.text-sm.font-medium= milestone[:duration]
+
+            / Why Choose Us
+            .benefits-card.card.p-6
+              %h3.text-lg.font-semibold.text-white.mb-4
+                Why Choose Our #{@service_title}?
+              %ul.space-y-3
+                - @service_benefits.each do |benefit|
+                  %li.flex.items-start
+                    %svg.w-4.h-4.text-green-400.mt-0.5.mr-2.flex-shrink-0{fill: "currentColor", viewBox: "0 0 20 20"}
+                      %path{"fill-rule" => "evenodd", d: "M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z", "clip-rule" => "evenodd"}
+                    %span.text-gray-300.text-sm= benefit
+
+            / Contact Card
+            .contact-card.border.border-blue-700.rounded-xl.p-6.text-center{class: "bg-gradient-to-br from-blue-900/50 to-purple-900/50"}
+              %h3.text-lg.font-semibold.text-white.mb-3
+                Have Questions?
+              %p.text-gray-300.text-sm.mb-4
+                Speak with our technical team to discuss your specific requirements.
+              = link_to "Book Consultation", contact_path, class: "btn-outline w-full justify-center"
+
+/ FAQ Section
+%section.section{class: "bg-gray-900/30"}
+  .section__container
+    .max-w-4xl.mx-auto
+      .section__header.text-center.mb-12
+        %h2.text-3xl.font-bold.text-white.mb-4
+          Frequently Asked Questions
+        %p.text-lg.text-gray-400
+          Common questions about our #{@service_title.downcase} service.
+
+      .faq-grid.space-y-6
+        - @service_faqs.each do |faq|
+          .faq-item.card.p-6
+            %h3.text-lg.font-semibold.text-white.mb-3
+              = faq[:question]
+            %p.text-gray-400
+              = faq[:answer]
+
+/ CTA Section
+%section.section{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
+  .section__container.text-center
+    %h2.text-3xl.sm:text-4xl.font-bold.text-white.mb-6
+      Ready to Get Started with #{@service_title}?
+    %p.text-lg.text-gray-300.mb-8.max-w-2xl.mx-auto
+      Join innovative companies that have accelerated their development with our proven methodology.
+    .cta-buttons.flex.flex-col.sm:flex-row.gap-4.justify-center.items-center
+      = link_to "Start Your Project", contact_path, class: "btn-primary text-lg px-8 py-4 glow"
+      = link_to "View Case Studies", case_studies_path, class: "btn-outline text-lg px-8 py-4"

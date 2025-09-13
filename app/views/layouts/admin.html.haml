@@ -1,0 +1,84 @@
+!!!
+%html{ lang: "en" }
+  %head
+    %meta{ charset: "utf-8" }
+    %meta{ name: "viewport", content: "width=device-width,initial-scale=1" }
+    %meta{ name: "csrf-param", content: csrf_token }
+    
+    %title
+      - if content_for?(:title)
+        = "#{content_for(:title)} - Admin - Uprising Software"
+      - else
+        Admin Panel - Uprising Software
+    
+    = csp_meta_tag
+    = csrf_meta_tags
+    
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = stylesheet_link_tag "lexxy"
+    = stylesheet_link_tag "admin", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+    
+  %body.bg-gray-100.font-sans.antialiased
+    / Admin Header
+    %header.bg-white.shadow-sm.border-b.border-gray-200
+      .max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8
+        .flex.justify-between.items-center.h-16
+          / Logo and Navigation
+          .flex.items-center
+            = link_to admin_root_path, class: "flex items-center space-x-2" do
+              %img.h-8.w-auto{ src: asset_path('uprising-software-logo.png'), alt: "Uprising Software" }
+              %span.text-lg.font-semibold.text-gray-900 Admin
+          
+          / Navigation Links
+          %nav.hidden.md:flex.space-x-8
+            = link_to "Dashboard", admin_root_path, 
+              class: "text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium #{'text-blue-600' if current_page?(admin_root_path)}"
+            
+            = link_to "Blog Posts", admin_blog_posts_path, 
+              class: "text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium #{'text-blue-600' if controller_name == 'blog_posts'}"
+            
+            = link_to "Inquiries", admin_inquiries_path, 
+              class: "text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium #{'text-blue-600' if controller_name == 'inquiries'}"
+          
+          / User Menu
+          .flex.items-center.space-x-4
+            = link_to root_path, 
+              target: "_blank",
+              class: "text-gray-600 hover:text-gray-900 text-sm font-medium inline-flex items-center",
+              title: "View Site" do
+              %svg.w-4.h-4.mr-1{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+                %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
+              View Site
+            
+            - if user_signed_in?
+              .relative{ data: { controller: "dropdown" } }
+                %button.flex.items-center.text-sm.rounded-full.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-blue-500{ 
+                  data: { action: "click->dropdown#toggle" } }
+                  %img.h-8.w-8.rounded-full{ src: "https://ui-avatars.com/api/?name=#{current_user.name || current_user.email}&background=3b82f6&color=fff", alt: current_user.name || current_user.email }
+                
+                .absolute.right-0.mt-2.w-48.bg-white.rounded-md.shadow-lg.py-1.z-50.hidden{ 
+                  data: { dropdown_target: "menu" } }
+                  %div.px-4.py-2.text-sm.text-gray-700.border-b.border-gray-100
+                    = current_user.name || current_user.email
+                  = link_to "Sign out", destroy_user_session_path, method: :delete,
+                    class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+    
+    / Flash Messages
+    - if notice
+      .bg-green-100.border.border-green-400.text-green-700.px-4.py-3.mb-4{ role: "alert" }
+        = notice
+    
+    - if alert
+      .bg-red-100.border.border-red-400.text-red-700.px-4.py-3.mb-4{ role: "alert" }
+        = alert
+    
+    / Main Content
+    %main.flex-1.overflow-y-auto
+      = yield
+    
+    / Footer
+    %footer.bg-white.border-t.border-gray-200.py-4
+      .max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8
+        .text-center.text-sm.text-gray-500
+          © #{Date.current.year} Uprising Software. All rights reserved.

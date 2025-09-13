@@ -1,0 +1,37 @@
+.max-w-none.prose.prose-lg.mx-auto
+  - if blog_post.title.present?
+    %header.mb-8
+      %h1.text-4xl.font-bold.text-gray-900.mb-4= blog_post.title
+      .flex.items-center.space-x-6.text-sm.text-gray-600.mb-4
+        - if blog_post.category.present?
+          %span.inline-flex.items-center.px-3.py-1.rounded-full.text-xs.font-medium.bg-blue-100.text-blue-800
+            = blog_post_category_label(blog_post.category)
+        - if blog_post.reading_time > 0
+          %span.flex.items-center
+            %svg.w-4.h-4.mr-1{ fill: "currentColor", viewBox: "0 0 20 20" }
+              %path{ "fill-rule": "evenodd", d: "M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.414L11 9.586V6z", "clip-rule": "evenodd" }
+            = reading_time_text(blog_post.reading_time)
+        %span.flex.items-center
+          %svg.w-4.h-4.mr-1{ fill: "currentColor", viewBox: "0 0 20 20" }
+            %path{ "fill-rule": "evenodd", d: "M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z", "clip-rule": "evenodd" }
+          = blog_post.published_at&.strftime("%B %d, %Y") || "Draft"
+      
+      - if blog_post.featured_image.present?
+        .mb-8
+          %img.w-full.h-64.object-cover.rounded-lg{ src: blog_post.featured_image, alt: blog_post.title }
+      
+      - if blog_post.excerpt.present?
+        .text-xl.text-gray-700.leading-relaxed.mb-8
+          = blog_post.excerpt
+  
+  - if blog_post.content.present?
+    %article.prose.prose-lg.max-w-none
+      = markdown_to_html(blog_post.content)
+  
+  - if blog_post.content.blank? && blog_post.title.blank?
+    .text-center.text-gray-400.py-16
+      %div
+        %svg.w-16.h-16.mx-auto.mb-4{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+          %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }
+        %p.text-lg.font-medium Start writing your blog post
+        %p.text-sm Content will appear here as you type
