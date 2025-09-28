@@ -1,5 +1,6 @@
 class InquiriesController < ApplicationController
   include MetaTaggable
+  include RecaptchaVerifiable
   
   before_action :store_utm_params, only: [:new, :create]
 
@@ -34,7 +35,13 @@ class InquiriesController < ApplicationController
     @inquiry.utm_params = current_utm_params
     @inquiry.ip_address = request.remote_ip
 
-    if verify_recaptcha(model: @inquiry) && @inquiry.save
+    recaptcha_valid = verify_recaptcha_v3(
+      response_token: params['g-recaptcha-response'],
+      action: 'submit',
+      minimum_score: 0.5
+    )
+
+    if recaptcha_valid && @inquiry.save
       InquiryMailer.new_inquiry(@inquiry).deliver_now
       InquiryMailer.confirmation(@inquiry).deliver_now
       

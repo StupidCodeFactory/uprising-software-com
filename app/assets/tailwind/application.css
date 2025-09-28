@@ -1,87 +1,836 @@
 @import "tailwindcss";
 
-/* Custom CSS Variables for Theme */
-:root {
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
-  --color-secondary: #6b7280;
-  --color-accent: #10b981;
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
-}
+/* Comprehensive BEM Component System for Uprising Software */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-105;
+  }
 
-/* Basic button styles that don't conflict with Tailwind v4 */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 0.5rem;
-  color: white;
-  background-color: #3b82f6;
-  transition: all 0.2s;
-}
+  .btn-secondary {
+    @apply inline-flex items-center px-6 py-3 border border-gray-600 text-sm font-medium rounded-lg text-gray-300 bg-transparent hover:bg-gray-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all duration-200;
+  }
 
-.btn-primary:hover {
-  background-color: #2563eb;
-  transform: scale(1.05);
-}
+  .btn-outline {
+    @apply inline-flex items-center px-6 py-3 border-2 border-blue-600 text-sm font-medium rounded-lg text-blue-600 bg-transparent hover:bg-blue-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200;
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid #6b7280;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 0.5rem;
-  color: #d1d5db;
-  background-color: transparent;
-  transition: all 0.2s;
-}
+  /* Enhanced Button System */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200 cursor-pointer;
+  }
 
-.btn-secondary:hover {
-  background-color: #374151;
-  color: white;
-}
+  .btn--disabled {
+    @apply opacity-60 cursor-not-allowed pointer-events-none;
+  }
 
-.card {
-  background-color: #111827;
-  border: 1px solid #374151;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s;
-}
+  /* Button Sizes */
+  .btn--xs {
+    @apply px-3 py-1.5 text-xs;
+  }
 
-.card:hover {
-  box-shadow: 0 25px 25px -5px rgba(0, 0, 0, 0.1);
-  border-color: #4b5563;
-}
+  .btn--sm {
+    @apply px-4 py-2 text-sm;
+  }
 
-.form-input, .form-textarea, .form-select {
-  display: block;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  color: white;
-  background-color: #374151;
-  border: 1px solid #4b5563;
-  border-radius: 0.5rem;
-  transition: all 0.2s;
-}
+  .btn--md {
+    @apply px-6 py-3 text-base;
+  }
 
-.form-input:focus, .form-textarea:focus, .form-select:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
+  .btn--lg {
+    @apply px-8 py-4 text-lg;
+  }
 
-.form-label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #d1d5db;
-  margin-bottom: 0.5rem;
+  .btn--xl {
+    @apply px-10 py-5 text-xl;
+  }
+
+  /* Button Variants */
+  .btn--primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+  }
+
+  .btn--secondary {
+    @apply bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500;
+  }
+
+  .btn--success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+  }
+
+  .btn--warning {
+    @apply bg-yellow-600 text-white hover:bg-yellow-700 focus:ring-yellow-500;
+  }
+
+  .btn--danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn--info {
+    @apply bg-cyan-600 text-white hover:bg-cyan-700 focus:ring-cyan-500;
+  }
+
+  /* Enhanced Card System */
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl shadow-xl transition-all duration-300 hover:shadow-2xl hover:border-gray-700;
+  }
+
+  .card--hover {
+    @apply hover:border-gray-600 hover:transform hover:scale-105;
+  }
+
+  .card--bordered {
+    @apply border-2 border-gray-700;
+  }
+
+  .card--shadow-lg {
+    @apply shadow-2xl;
+  }
+
+  .card--gradient {
+    @apply bg-gradient-to-br from-gray-900 to-gray-800;
+  }
+
+  .card--transparent {
+    @apply bg-gray-900/50 backdrop-blur-sm;
+  }
+
+  .card--compact {
+    @apply p-4;
+  }
+
+  .card__header {
+    @apply p-6 pb-0;
+  }
+
+  .card__body {
+    @apply p-6;
+  }
+
+  .card__footer {
+    @apply p-6 pt-0;
+  }
+
+  .card__image {
+    @apply w-full h-48 object-cover rounded-t-xl;
+  }
+
+  .card__title {
+    @apply text-xl font-semibold text-white mb-3;
+  }
+
+  .card__subtitle {
+    @apply text-sm font-medium text-gray-400 mb-2;
+  }
+
+  .card__description {
+    @apply text-gray-400 leading-relaxed;
+  }
+
+  .card__meta {
+    @apply flex items-center text-sm text-gray-500;
+  }
+
+  /* Form Components */
+  .form-input {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 transition-colors duration-200;
+  }
+
+  .form-textarea {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 transition-colors duration-200 resize-none;
+  }
+
+  .form-select {
+    @apply block w-full px-4 py-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+
+  .form-group {
+    @apply space-y-2;
+  }
+
+  /* Navigation Components */
+  .nav__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .nav__content {
+    @apply flex items-center justify-between h-16;
+  }
+
+  .nav__logo {
+    @apply flex-shrink-0;
+  }
+
+  .nav__logo-link {
+    @apply text-xl font-bold text-white hover:text-blue-400 transition-colors;
+  }
+
+  .nav__desktop {
+    @apply hidden md:block;
+  }
+
+  .nav__links {
+    @apply flex items-baseline space-x-8;
+  }
+
+  .nav__link {
+    @apply text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors;
+  }
+
+  .nav__theme {
+    @apply hidden sm:block ml-4;
+  }
+
+  .nav__theme-toggle {
+    @apply p-2 text-gray-400 hover:text-white transition-colors;
+  }
+
+  .nav__mobile-toggle {
+    @apply md:hidden;
+  }
+
+  .nav__mobile-button {
+    @apply p-2 text-gray-400 hover:text-white;
+  }
+
+  .nav__mobile {
+    @apply hidden md:hidden;
+  }
+
+  .nav__mobile--active {
+    @apply block;
+  }
+
+  .nav__mobile-content {
+    @apply px-2 pt-2 pb-3 space-y-1 bg-gray-900 border-t border-gray-800;
+  }
+
+  .nav__mobile-link {
+    @apply block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 rounded-md transition-colors;
+  }
+
+  /* Header Component */
+  .header {
+    @apply fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-gray-800 bg-gray-950/80;
+  }
+
+  /* Hero Section Styles */
+  .hero {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
+  }
+
+  .hero__background {
+    @apply absolute inset-0 bg-black/40;
+  }
+
+  .hero__content {
+    @apply relative z-10 text-center max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-8;
+  }
+
+  .hero__title {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight;
+  }
+
+  .hero__subtitle {
+    @apply text-lg sm:text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed;
+  }
+
+  .hero__cta {
+    @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .glow {
+    @apply shadow-lg hover:shadow-xl;
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
+  }
+
+  /* Section Styles */
+  .section {
+    @apply py-16 sm:py-20 lg:py-24 bg-gray-950;
+  }
+
+  .section__container {
+    @apply max-w-7xl mx-auto px-6 lg:px-8 bg-gray-950;
+  }
+
+  .section__header {
+    @apply text-center mb-12 lg:mb-16;
+  }
+
+  .section__title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4;
+  }
+
+  .section__subtitle {
+    @apply text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto;
+  }
+
+  /* Service Card Styles */
+  .services-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12;
+  }
+
+  .service-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-8 hover:border-gray-700 transition-all duration-300 hover:transform hover:scale-105 hover:shadow-xl;
+  }
+
+  .service-card__icon {
+    @apply w-12 h-12 mx-auto mb-6 p-3 bg-blue-600/20 rounded-xl transition-colors duration-300 flex items-center justify-center;
+  }
+
+  .service-card:hover .service-card__icon {
+    @apply bg-blue-600/30;
+  }
+
+  .service-card__icon svg {
+    @apply w-6 h-6 text-blue-400 transition-colors duration-300;
+  }
+
+  .service-card:hover .service-card__icon svg {
+    @apply text-blue-300;
+  }
+
+  .service-card__title {
+    @apply text-xl font-semibold text-white mb-4 text-center;
+  }
+
+  .service-card__description {
+    @apply text-gray-400 mb-6 text-center leading-relaxed;
+  }
+
+  .service-card .btn-outline {
+    @apply w-full justify-center;
+  }
+
+  /* Contact Form Components */
+  .contact-form-container {
+    @apply bg-gray-900 border border-gray-800 rounded-xl;
+  }
+
+  .contact-form {
+    @apply space-y-6;
+  }
+
+  .contact-info {
+    @apply space-y-8;
+  }
+
+  .contact-method {
+    @apply space-y-4;
+  }
+
+  .contact-method__icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center mb-4;
+  }
+
+  .contact-method__icon--email {
+    @apply bg-blue-600;
+  }
+
+  .contact-method__icon--time {
+    @apply bg-green-600;
+  }
+
+  .contact-method__icon--location {
+    @apply bg-purple-600;
+  }
+
+  .contact-method__title {
+    @apply text-lg font-semibold text-white mb-2;
+  }
+
+  .contact-method__description {
+    @apply text-gray-400 mb-2;
+  }
+
+  .contact-method__link {
+    @apply text-blue-400 hover:text-blue-300 transition-colors;
+  }
+
+  .contact-method__highlight {
+    @apply font-medium;
+  }
+
+  .contact-method__highlight--green {
+    @apply text-green-400;
+  }
+
+  .contact-method__highlight--purple {
+    @apply text-purple-400;
+  }
+
+  .trust-indicators {
+    @apply mt-12 p-6 border border-gray-800 rounded-xl bg-gray-900/50;
+  }
+
+  .trust-indicators__title {
+    @apply text-lg font-semibold text-white mb-4;
+  }
+
+  .trust-indicators__list {
+    @apply space-y-3;
+  }
+
+  .trust-indicators__item {
+    @apply flex items-start;
+  }
+
+  .trust-indicators__icon {
+    @apply w-5 h-5 text-green-400 mt-0.5 mr-3 flex-shrink-0;
+  }
+
+  .trust-indicators__text {
+    @apply text-gray-300;
+  }
+
+  .privacy-notice {
+    @apply mt-6 text-center text-sm text-gray-400;
+  }
+
+  .privacy-notice__link {
+    @apply text-blue-400 hover:text-blue-300 underline;
+  }
+
+  /* FAQ Components */
+  .faq-grid {
+    @apply space-y-6;
+  }
+
+  .faq-item {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-6;
+  }
+
+  .faq-item__title {
+    @apply text-lg font-semibold text-white mb-3;
+  }
+
+  .faq-item__answer {
+    @apply text-gray-400;
+  }
+
+  /* Blog Components */
+  .category-filter {
+    @apply flex flex-wrap justify-center gap-4;
+  }
+
+  .category-filter__item {
+    @apply px-6 py-3 rounded-full text-sm font-medium transition-colors;
+  }
+
+  .category-filter__item--active {
+    @apply bg-blue-600 text-white;
+  }
+
+  .category-filter__item--inactive {
+    @apply bg-gray-800 text-gray-300 hover:bg-gray-700;
+  }
+
+  /* Blog Cards */
+  .blog-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+
+  .blog-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-gray-700 transition-all duration-300 hover:shadow-xl;
+  }
+
+  .blog-card__image {
+    @apply h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center;
+  }
+
+  .blog-card__content {
+    @apply p-6;
+  }
+
+  .blog-card__category {
+    @apply text-blue-400 text-sm font-medium uppercase tracking-wide mb-2;
+  }
+
+  .blog-card__title {
+    @apply text-xl font-semibold text-white mb-3;
+  }
+
+  .blog-card__excerpt {
+    @apply text-gray-400 mb-4 leading-relaxed;
+  }
+
+  .blog-card__meta {
+    @apply flex items-center text-sm text-gray-500;
+  }
+
+  /* Case Study Cards */
+  .case-studies-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+
+  .case-study-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl shadow-xl transition-all duration-300 hover:shadow-2xl hover:border-gray-700 overflow-hidden;
+  }
+
+  .case-study-card__image {
+    @apply h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center;
+  }
+
+  .case-study-card__meta {
+    @apply flex items-center justify-between;
+  }
+
+  /* Footer Components */
+  .footer {
+    @apply bg-gray-900 border-t border-gray-800;
+  }
+
+  .footer__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12;
+  }
+
+  .footer__content {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8;
+  }
+
+  .footer__logo {
+    @apply mb-4;
+  }
+
+  .footer__logo-title {
+    @apply text-xl font-bold text-white;
+  }
+
+  .footer__description {
+    @apply text-gray-400 text-sm mb-4;
+  }
+
+  .footer__social {
+    @apply flex space-x-4;
+  }
+
+  .footer__social-link {
+    @apply text-gray-400 hover:text-white transition-colors;
+  }
+
+  .footer__section-title {
+    @apply text-lg font-semibold text-white mb-4;
+  }
+
+  .footer__list {
+    @apply space-y-2;
+  }
+
+  .footer__link {
+    @apply text-gray-400 hover:text-white transition-colors text-sm;
+  }
+
+  .footer__bottom {
+    @apply mt-8 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center;
+  }
+
+  .footer__copyright {
+    @apply text-gray-400 text-sm;
+  }
+
+  .footer__legal {
+    @apply flex space-x-6 mt-4 sm:mt-0;
+  }
+
+  /* Main Layout Component */
+  .main {
+    @apply min-h-screen pt-16 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Back to Top Button */
+  .back-to-top {
+    @apply fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all transform scale-0;
+  }
+
+  /* Case Studies Components */
+  .case-studies-hero {
+    @apply relative py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
+  }
+
+  .case-studies-hero__content {
+    @apply text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .case-studies-hero__title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight;
+  }
+
+  .case-studies-hero__subtitle {
+    @apply text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed;
+  }
+
+  /* Case Studies Grid */
+  .case-studies-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-gray-950;
+  }
+
+  .case-studies-grid {
+    @apply space-y-20;
+  }
+
+  /* Featured Case Studies Grid */
+  .featured-case-studies {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-20;
+  }
+
+  /* Featured Case Study Card */
+  .featured-case-study {
+    @apply bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 hover:border-gray-700 hover:-translate-y-1;
+  }
+
+  .featured-case-study__image {
+    @apply h-48 bg-gradient-to-br flex items-center justify-center relative;
+  }
+
+  .featured-case-study__image--deliveroo {
+    @apply from-green-600 to-green-800;
+  }
+
+  .featured-case-study__image--bp {
+    @apply from-blue-600 to-blue-800;
+  }
+
+  .featured-case-study__image--uk-gov {
+    @apply from-purple-600 to-purple-800;
+  }
+
+  .featured-case-study__image img {
+    @apply w-full h-full object-cover;
+  }
+
+  .featured-case-study__logo {
+    @apply text-3xl lg:text-4xl font-bold text-white opacity-40;
+  }
+
+  .featured-case-study__content {
+    @apply p-6;
+  }
+
+  .featured-case-study__badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-900 text-blue-200 mb-3;
+  }
+
+  .featured-case-study__title {
+    @apply text-xl font-bold mb-3 leading-tight;
+  }
+
+  .featured-case-study__description {
+    @apply text-gray-400 mb-4 text-sm line-clamp-3;
+  }
+
+  .featured-case-study__metrics {
+    @apply grid grid-cols-3 gap-3 mb-4;
+  }
+
+  .featured-case-study__metric {
+    @apply text-center;
+  }
+
+  .featured-case-study__metric-value {
+    @apply text-lg font-bold text-blue-400 block;
+  }
+
+  .featured-case-study__metric-label {
+    @apply text-xs text-gray-500;
+  }
+
+  /* Additional Case Studies Grid */
+  .additional-case-studies {
+    @apply mt-20;
+  }
+
+  .additional-case-studies__title {
+    @apply text-3xl font-bold text-center mb-12;
+  }
+
+  .additional-case-studies__grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8;
+  }
+
+  /* Regular Case Study Cards */
+  .case-study-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 hover:border-gray-700 hover:-translate-y-1;
+  }
+
+  .case-study-card__image {
+    @apply h-48 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center;
+  }
+
+  .case-study-card__image img {
+    @apply w-full h-full object-cover;
+  }
+
+  .case-study-card__logo {
+    @apply text-4xl font-bold text-white opacity-30;
+  }
+
+  .case-study-card__content {
+    @apply p-6;
+  }
+
+  .case-study-card__title {
+    @apply text-xl font-bold mb-3;
+  }
+
+  .case-study-card__description {
+    @apply text-gray-400 mb-4 line-clamp-3;
+  }
+
+  .case-study-card__metrics {
+    @apply grid grid-cols-2 gap-4 mb-4;
+  }
+
+  .case-study-card__metric {
+    @apply text-center;
+  }
+
+  .case-study-card__metric-value {
+    @apply text-lg font-bold text-blue-400;
+  }
+
+  .case-study-card__metric-label {
+    @apply text-xs text-gray-500;
+  }
+
+  .case-study-card__link {
+    @apply text-blue-400 hover:text-blue-300 font-medium text-sm transition-colors inline-flex items-center;
+  }
+
+  /* Case Study Tags */
+  .case-study-tags {
+    @apply flex flex-wrap gap-2 mt-4;
+  }
+
+  .case-study-tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-800 text-gray-300;
+  }
+
+  /* Stats Section */
+  .case-studies-stats {
+    @apply bg-gray-900 py-16 mt-20;
+  }
+
+  .case-studies-stats__container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center;
+  }
+
+  .case-studies-stats__grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-8;
+  }
+
+  .case-studies-stat {
+    @apply text-center;
+  }
+
+  .case-studies-stat__value {
+    @apply text-4xl font-bold text-blue-400 mb-2;
+  }
+
+  .case-studies-stat__label {
+    @apply text-gray-400;
+  }
+
+  /* Testimonials Components */
+  .testimonials-section {
+    @apply mt-20 bg-gray-950;
+  }
+
+  .testimonials-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-12;
+  }
+
+  .testimonial {
+    @apply bg-gray-900 border border-gray-800 rounded-xl;
+  }
+
+  .testimonial__content {
+    @apply mb-6;
+  }
+
+  .testimonial__quote {
+    @apply text-lg text-gray-300 italic leading-relaxed;
+  }
+
+  .testimonial__author {
+    @apply flex items-center;
+  }
+
+  .testimonial__avatar {
+    @apply w-12 h-12 rounded-full flex items-center justify-center mr-4 text-white font-bold text-lg;
+  }
+
+  .testimonial__avatar--green {
+    @apply bg-gradient-to-br from-green-600 to-green-800;
+  }
+
+  .testimonial__avatar--blue {
+    @apply bg-gradient-to-br from-blue-600 to-blue-800;
+  }
+
+  .testimonial__avatar--purple {
+    @apply bg-gradient-to-br from-purple-600 to-purple-800;
+  }
+
+  .testimonial__avatar--red {
+    @apply bg-gradient-to-br from-red-600 to-red-800;
+  }
+
+  .testimonial__name {
+    @apply text-white font-semibold;
+  }
+
+  .testimonial__role {
+    @apply text-gray-400 text-sm;
+  }
+
+  /* CTA Section Components */
+  .cta-section {
+    @apply mt-20 bg-gradient-to-r from-blue-900/40 to-purple-900/40 py-16;
+  }
+
+  .cta-section__container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center;
+  }
+
+  .cta-section__title {
+    @apply text-3xl sm:text-4xl font-bold text-white mb-6;
+  }
+
+  .cta-section__subtitle {
+    @apply text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .cta-section__buttons {
+    @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+  }
+
+  /* Responsive Utilities for Case Studies */
+  @media (max-width: 640px) {
+    .featured-case-study__content {
+      @apply p-6;
+    }
+
+    .featured-case-study__title {
+      @apply text-2xl;
+    }
+
+    .additional-case-studies__grid {
+      @apply gap-4;
+    }
+
+    .testimonials-grid {
+      @apply grid-cols-1 gap-4;
+    }
+
+    .cta-section__buttons {
+      @apply flex-col gap-3;
+    }
+  }
 }

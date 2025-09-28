@@ -2,7 +2,7 @@
 - content_for :meta_description, "AI-enhanced software development consultancy. Expert Rails development, MVP creation, and technical architecture. Ship production-ready code 3x faster with our proven methodology."
 
 / Hero Section
-%section.relative.min-h-screen.flex.items-center.justify-center.overflow-hidden.bg-gradient-to-br.from-gray-900.via-blue-900.to-purple-900
+%section.section--full-width.relative.min-h-screen.flex.items-center.justify-center.overflow-hidden.bg-gradient-to-br.from-gray-900.via-blue-900.to-purple-900
   .absolute.inset-0.bg-black.bg-opacity-40
   .relative.z-10.text-center.max-w-5xl.mx-auto.px-4{class: "sm:px-6 lg:px-8"}
     %h1.text-4xl.font-bold.text-white.mb-6.leading-tight{class: "sm:text-5xl lg:text-6xl"}
@@ -15,92 +15,86 @@
       = link_to "View Case Studies", case_studies_path, class: "btn-secondary text-lg px-8 py-4", data: {testid: "hero-cta-view-case-studies"}
 
 / Client Logos Section
-%section.section{class: "bg-gray-900/50", data: {controller: "intersection-observer"}}
+%section.section.mt-16.sm:mt-20.lg:mt-24{class: "bg-gray-900/50", data: {controller: "intersection-observer"}}
   .section__container
-    .section__header
+    .section__header.text-center
       %h2.text-2xl.font-semibold.text-gray-400.mb-8
         Trusted by innovative companies
     .client-logos.grid.grid-cols-2.md:grid-cols-4.gap-8.items-center.opacity-60
-      .client-logo.flex.items-center.justify-center.h-16
-        %img{src: "/logos/deliveroo.svg", alt: "Deliveroo", class: "h-8 grayscale hover:grayscale-0 transition-all duration-300"}
-      .client-logo.flex.items-center.justify-center.h-16
-        %img{src: "/logos/bp.svg", alt: "BP", class: "h-8 grayscale hover:grayscale-0 transition-all duration-300"}
-      .client-logo.flex.items-center.justify-center.h-16
-        %img{src: "/logos/uk-government.svg", alt: "UK Government", class: "h-8 grayscale hover:grayscale-0 transition-all duration-300"}
-      .client-logo.flex.items-center.justify-center.h-16
-        %img{src: "/logos/startup.svg", alt: "Growing Startup", class: "h-8 grayscale hover:grayscale-0 transition-all duration-300"}
+      .client-logo.flex.items-center.justify-center.h-16.px-4.py-2.bg-gray-800.rounded-lg.border.border-gray-700.hover:border-gray-600.transition-all.duration-300
+        %span.text-lg.font-semibold.text-gray-300.hover:text-white Deliveroo
+      .client-logo.flex.items-center.justify-center.h-16.px-4.py-2.bg-gray-800.rounded-lg.border.border-gray-700.hover:border-gray-600.transition-all.duration-300
+        %span.text-lg.font-semibold.text-gray-300.hover:text-white BP
+      .client-logo.flex.items-center.justify-center.h-16.px-4.py-2.bg-gray-800.rounded-lg.border.border-gray-700.hover:border-gray-600.transition-all.duration-300
+        %span.text-lg.font-semibold.text-gray-300.hover:text-white UK Government
+      .client-logo.flex.items-center.justify-center.h-16.px-4.py-2.bg-gray-800.rounded-lg.border.border-gray-700.hover:border-gray-600.transition-all.duration-300
+        %span.text-lg.font-semibold.text-gray-300.hover:text-white Growing Startup
 
 / Services Section
-%section.py-16{class: "sm:py-20 lg:py-24"}
-  .max-w-7xl.mx-auto.px-4{class: "sm:px-6 lg:px-8"}
+%section.section.mt-16.sm:mt-20.lg:mt-24
+  .section__container
     .text-center.mb-12{class: "lg:mb-16"}
       %h2.text-3xl.font-bold.text-white.mb-4{class: "sm:text-4xl lg:text-5xl"}
         AI-Enhanced Development Services
       %p.text-lg.text-gray-400.max-w-3xl.mx-auto{class: "sm:text-xl"}
         We leverage cutting-edge AI tools and methodologies to accelerate development while maintaining enterprise-grade quality and security standards.
 
-    .grid.grid-cols-1.gap-8.mt-12{class: "md:grid-cols-2 lg:grid-cols-3"}
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-ai-accelerated"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M13 10V3L4 14h7v7l9-11h-7z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center AI-Accelerated Development
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+    .services-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
+      .service-card{data: {testid: "service-card-ai-accelerated"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'cpu-chip', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title AI-Accelerated Development
+        %p.service-card__description
           Leverage AI pair programming and code generation to build features 3x faster while maintaining code quality.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-ai-accelerated"}
 
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-rapid-prototyping"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M12 2L2 7v10c0 5.55 3.84 9.739 9 11 5.16-1.261 9-5.45 9-11V7l-10-5z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center Rapid Prototyping
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+      .service-card{data: {testid: "service-card-rapid-prototyping"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'rocket-launch', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title Rapid Prototyping
+        %p.service-card__description
           From idea to working prototype in 2-4 weeks. Perfect for validating concepts and securing funding.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-rapid-prototyping"}
 
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-technical-architecture"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center Technical Architecture
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+      .service-card{data: {testid: "service-card-technical-architecture"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'building-office-2', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title Technical Architecture
+        %p.service-card__description
           Enterprise-grade system design that scales from startup to millions of users without technical debt.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-technical-architecture"}
 
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-code-modernization"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center Code Modernization
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+      .service-card{data: {testid: "service-card-code-modernization"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'wrench-screwdriver', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title Code Modernization
+        %p.service-card__description
           Upgrade legacy systems to modern architectures. Reduce technical debt and improve performance.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-code-modernization"}
 
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-technical-advisory"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center Technical Advisory
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+      .service-card{data: {testid: "service-card-technical-advisory"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'document-text', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title Technical Advisory
+        %p.service-card__description
           Strategic technical guidance for CTOs and engineering teams. Make informed technology decisions.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-technical-advisory"}
 
-      .bg-gray-900.border.border-gray-800.rounded-xl.p-8.hover:border-gray-700.transition-all.duration-300.group{class: "hover:transform hover:scale-105 hover:shadow-xl", data: {testid: "service-card-performance-optimization"}}
-        .w-16.h-16.mx-auto.mb-6.p-4.rounded-xl.transition-colors.duration-300{class: "bg-blue-600/20 group-hover:bg-blue-600/30"}
-          %svg.w-full.h-full.text-blue-400.transition-colors.duration-300{class: "group-hover:text-blue-300", fill: "currentColor", viewBox: "0 0 24 24"}
-            %path{d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"}
-        %h3.text-xl.font-semibold.text-white.mb-4.text-center Performance Optimization
-        %p.text-gray-400.mb-6.text-center.leading-relaxed
+      .service-card{data: {testid: "service-card-performance-optimization"}}
+        .service-card__icon
+          = render 'shared/heroicon', name: 'chart-bar-square', size: 'w-12 h-12', classes: 'text-blue-400 group-hover:text-blue-300'
+        %h3.service-card__title Performance Optimization
+        %p.service-card__description
           Identify bottlenecks and optimize applications for speed, scalability, and cost efficiency.
         = link_to "Learn More", services_path, class: "btn-outline w-full justify-center", data: {testid: "service-cta-performance-optimization"}
 
 / How We Work Section
-%section.section{class: "bg-gray-900/30"}
+%section.section.mt-16.sm:mt-20.lg:mt-24{class: "bg-gray-900/30"}
   .section__container
-    .section__header
-      %h2.section__title
+    .section__header.text-center
+      %h2.section__title.text-3xl.font-bold.text-white.mb-4{class: "sm:text-4xl lg:text-5xl"}
         How We Work
-      %p.section__subtitle
+      %p.section__subtitle.text-lg.text-gray-400.max-w-3xl.mx-auto{class: "sm:text-xl"}
         Our proven methodology combines AI-enhanced development with battle-tested engineering practices.
 
     .process-grid.grid.grid-cols-1.md:grid-cols-3.gap-8.mt-12
@@ -129,9 +123,9 @@
           We deploy your application with enterprise-grade infrastructure and provide ongoing support as you scale.
 
 / Stats Section
-%section.section{class: "bg-gradient-to-r from-blue-900/20 to-purple-900/20"}
+%section.section.section--full-width.mt-16.sm:mt-20.lg:mt-24{class: "bg-gradient-to-r from-blue-900/20 to-purple-900/20"}
   .section__container
-    .stats-grid.grid.grid-cols-2.md:grid-cols-4.gap-8.text-center
+    .stats-grid.grid.grid-cols-2.md:grid-cols-4.gap-8.text-center.py-12.sm:py-16.lg:py-20
       .stat
         .stat__number.text-4xl.font-bold.text-white.mb-2
           3x
@@ -154,50 +148,56 @@
           Response Time
 
 / Case Studies Preview
-%section.section
+%section.section.mt-16.sm:mt-20.lg:mt-24
   .section__container
-    .section__header
-      %h2.section__title
+    .section__header.text-center
+      %h2.section__title.text-3xl.font-bold.text-white.mb-4{class: "sm:text-4xl lg:text-5xl"}
         Success Stories
-      %p.section__subtitle
+      %p.section__subtitle.text-lg.text-gray-400.max-w-3xl.mx-auto{class: "sm:text-xl"}
         See how we've helped companies accelerate their development and achieve their goals.
 
-    .case-studies-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
+    .case-studies-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8.mt-12
       .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-deliveroo"}}
         .case-study-card__image.h-48.bg-gradient-to-br.from-green-600.to-green-800.flex.items-center.justify-center
-          %img{src: "/case-studies/deliveroo-hero.jpg", alt: "Deliveroo Case Study", class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"}
-        .card__body
+          .text-center.p-6
+            %h4.text-2xl.font-bold.text-white.mb-2 Deliveroo
+            %p.text-green-100.text-sm Order Processing Optimization
+        .card__body.p-6
           %h3.text-xl.font-semibold.text-white.mb-3
             Deliveroo: Scaling to 10M+ Orders
-          %p.text-gray-400.mb-4
+          %p.text-gray-400.mb-6
             How we optimized Deliveroo's order processing system to handle 10M+ daily orders with 40% improved performance.
-          .case-study-card__meta.flex.items-center.justify-between
+          .case-study-card__meta.flex.items-center.justify-between.pt-4
             %span.text-blue-400.text-sm.font-medium
               40% Performance Boost
             = link_to "Read Case Study", case_studies_path, class: "text-blue-400 hover:text-blue-300 text-sm font-medium", data: {testid: "case-study-cta-deliveroo"}
 
       .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-bp"}}
         .case-study-card__image.h-48.bg-gradient-to-br.from-blue-600.to-blue-800.flex.items-center.justify-center
-          %img{src: "/case-studies/bp-hero.jpg", alt: "BP Case Study", class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"}
-        .card__body
+          .text-center.p-6
+            %h4.text-2xl.font-bold.text-white.mb-2 BP
+            %p.text-blue-100.text-sm Enterprise Code Review
+        .card__body.p-6
           %h3.text-xl.font-semibold.text-white.mb-3
             BP: Enterprise Code Review
-          %p.text-gray-400.mb-4
+          %p.text-gray-400.mb-6
             Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60%.
-          .case-study-card__meta.flex.items-center.justify-between
+          .case-study-card__meta.flex.items-center.justify-between.pt-4
             %span.text-blue-400.text-sm.font-medium
               60% Debt Reduction
             = link_to "Read Case Study", case_studies_path, class: "text-blue-400 hover:text-blue-300 text-sm font-medium", data: {testid: "case-study-cta-bp"}
 
       .case-study-card.card.overflow-hidden.group{data: {testid: "case-study-card-uk-government"}}
         .case-study-card__image.h-48.bg-gradient-to-br.from-purple-600.to-purple-800.flex.items-center.justify-center
-          %img{src: "/case-studies/government-hero.jpg", alt: "UK Government Case Study", class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"}
-        .card__body
+          .text-center.p-6
+            %h4.text-2xl.font-bold.text-white.mb-2 UK Government
+            %p.text-purple-100.text-sm Digital Transformation
+        .card__body.p-6
           %h3.text-xl.font-semibold.text-white.mb-3
             UK Government: Digital Transformation
-          %p.text-gray-400.mb-4
+          %p.text-gray-400.mb-6
             Modernized legacy government systems to improve citizen services and reduce operational costs by 50%.
-          .case-study-card__meta.flex.items-center.justify-between
+          .case-study-card__meta.flex.items-center.justify-between.pt-4
             %span.text-blue-400.text-sm.font-medium
               50% Cost Reduction
             = link_to "Read Case Study", case_studies_path, class: "text-blue-400 hover:text-blue-300 text-sm font-medium", data: {testid: "case-study-cta-uk-government"}
@@ -206,27 +206,27 @@
       = link_to "View All Case Studies", case_studies_path, class: "btn-primary", data: {testid: "homepage-view-all-case-studies"}
 
 / Blog Preview Section
-%section.section{class: "bg-gray-900/30"}
-  .section__container
-    .section__header
-      %h2.section__title
+%section.section.section--full-width.mt-16.sm:mt-20.lg:mt-24{class: "bg-gray-900/30"}
+  .section__container.py-16.sm:py-20.lg:py-24
+    .section__header.text-center
+      %h2.section__title.text-3xl.font-bold.text-white.mb-4{class: "sm:text-4xl lg:text-5xl"}
         Latest Insights
-      %p.section__subtitle
+      %p.section__subtitle.section__subtitle.text-lg.text-gray-400.max-w-3xl.mx-auto{class: "sm:text-xl"}
         Expert insights on AI-enhanced development, technical best practices, and industry trends.
 
     - if defined?(@recent_blog_posts) && @recent_blog_posts.any?
-      .blog-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
+      .blog-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8.mt-12
         - @recent_blog_posts.limit(3).each_with_index do |post, index|
-          .blog-card{data: {testid: "blog-card-#{index}"}}
+          .blog-card.card.overflow-hidden.group.hover:shadow-xl.transition-all.duration-300{data: {testid: "blog-card-#{index}"}}
             - if post.featured_image.present?
               .blog-card__image
-                %img{src: post.featured_image, alt: post.title, class: "w-full h-48 object-cover"}
-            .blog-card__content
-              %span.blog-card__category= post.category
-              %h3.blog-card__title
+                %img{src: post.featured_image, alt: post.title, class: "w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"}
+            .card__body.p-6
+              %span.blog-card__category.inline-block.px-3.py-1.bg-blue-600.text-white.text-xs.font-medium.rounded-full.mb-3= post.category
+              %h3.blog-card__title.text-xl.font-semibold.text-white.mb-3
                 = link_to post.title, blog_post_path(post), class: "hover:text-blue-400 transition-colors"
-              %p.blog-card__excerpt= truncate(post.excerpt, length: 120)
-              .blog-card__meta
+              %p.blog-card__excerpt.text-gray-400.mb-4= truncate(post.excerpt, length: 120)
+              .blog-card__meta.flex.items-center.text-gray-500.text-sm.pt-4.border-t.border-gray-700
                 %time{datetime: post.published_at&.iso8601}
                   = post.published_at&.strftime("%B %d, %Y")
                 %span.mx-2 •
@@ -234,50 +234,47 @@
     - else
       .blog-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
         / Placeholder blog cards for when no posts exist yet
-        .blog-card{data: {testid: "blog-card-placeholder-1"}}
-          .blog-card__image.bg-gradient-to-br.from-blue-600.to-blue-800.flex.items-center.justify-center.h-48
-            %svg.w-12.h-12.text-white{fill: "currentColor", viewBox: "0 0 24 24"}
-              %path{d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"}
-          .blog-card__content
-            %span.blog-card__category AI in Software Development
-            %h3.blog-card__title
+        .blog-card.card.overflow-hidden.group.hover:shadow-xl.transition-all.duration-300{data: {testid: "blog-card-placeholder-1"}}
+          .blog-card__image.bg-gradient-to-br.from-blue-600.to-blue-800.flex.items-center.justify-center.h-48.group-hover:from-blue-500.group-hover:to-blue-700.transition-all.duration-300
+            = render 'shared/heroicon', name: 'cpu-chip', size: 'w-12 h-12', classes: 'text-white group-hover:scale-110 transition-transform duration-300'
+          .card__body.p-6
+            %span.blog-card__category.inline-block.px-3.py-1.bg-blue-600.text-white.text-xs.font-medium.rounded-full.mb-3 AI in Software Development
+            %h3.blog-card__title.text-xl.font-semibold.text-white.mb-3
               %a.hover:text-blue-400.transition-colors{href: "#"}
                 The Future of AI-Powered Development
-            %p.blog-card__excerpt
+            %p.blog-card__excerpt.text-gray-400.mb-4
               Explore how AI is transforming software development and what it means for engineering teams.
-            .blog-card__meta
+            .blog-card__meta.flex.items-center.text-gray-500.text-sm.pt-4.border-t.border-gray-700
               %time Coming Soon
               %span.mx-2 •
               %span 0 views
 
-        .blog-card{data: {testid: "blog-card-placeholder-2"}}
-          .blog-card__image.bg-gradient-to-br.from-green-600.to-green-800.flex.items-center.justify-center.h-48
-            %svg.w-12.h-12.text-white{fill: "currentColor", viewBox: "0 0 24 24"}
-              %path{d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"}
-          .blog-card__content
-            %span.blog-card__category Technical Deep Dives
-            %h3.blog-card__title
+        .blog-card.card.overflow-hidden.group.hover:shadow-xl.transition-all.duration-300{data: {testid: "blog-card-placeholder-2"}}
+          .blog-card__image.bg-gradient-to-br.from-green-600.to-green-800.flex.items-center.justify-center.h-48.group-hover:from-green-500.group-hover:to-green-700.transition-all.duration-300
+            = render 'shared/heroicon', name: 'chart-bar-square', size: 'w-12 h-12', classes: 'text-white group-hover:scale-110 transition-transform duration-300'
+          .card__body.p-6
+            %span.blog-card__category.inline-block.px-3.py-1.bg-green-600.text-white.text-xs.font-medium.rounded-full.mb-3 Technical Deep Dives
+            %h3.blog-card__title.text-xl.font-semibold.text-white.mb-3
               %a.hover:text-blue-400.transition-colors{href: "#"}
                 Scaling Rails Applications to Millions of Users
-            %p.blog-card__excerpt
+            %p.blog-card__excerpt.text-gray-400.mb-4
               Best practices for architecting Ruby on Rails applications that can handle enterprise-scale traffic.
-            .blog-card__meta
+            .blog-card__meta.flex.items-center.text-gray-500.text-sm.pt-4.border-t.border-gray-700
               %time Coming Soon
               %span.mx-2 •
               %span 0 views
 
-        .blog-card{data: {testid: "blog-card-placeholder-3"}}
-          .blog-card__image.bg-gradient-to-br.from-purple-600.to-purple-800.flex.items-center.justify-center.h-48
-            %svg.w-12.h-12.text-white{fill: "currentColor", viewBox: "0 0 24 24"}
-              %path{d: "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"}
-          .blog-card__content
-            %span.blog-card__category Industry Best Practices
-            %h3.blog-card__title
+        .blog-card.card.overflow-hidden.group.hover:shadow-xl.transition-all.duration-300{data: {testid: "blog-card-placeholder-3"}}
+          .blog-card__image.bg-gradient-to-br.from-purple-600.to-purple-800.flex.items-center.justify-center.h-48.group-hover:from-purple-500.group-hover:to-purple-700.transition-all.duration-300
+            = render 'shared/heroicon', name: 'document-text', size: 'w-12 h-12', classes: 'text-white group-hover:scale-110 transition-transform duration-300'
+          .card__body.p-6
+            %span.blog-card__category.inline-block.px-3.py-1.bg-purple-600.text-white.text-xs.font-medium.rounded-full.mb-3 Industry Best Practices
+            %h3.blog-card__title.text-xl.font-semibold.text-white.mb-3
               %a.hover:text-blue-400.transition-colors{href: "#"}
                 Building Production-Ready MVPs
-            %p.blog-card__excerpt
+            %p.blog-card__excerpt.text-gray-400.mb-4
               A comprehensive guide to developing minimum viable products that are ready for enterprise use.
-            .blog-card__meta
+            .blog-card__meta.flex.items-center.text-gray-500.text-sm.pt-4.border-t.border-gray-700
               %time Coming Soon
               %span.mx-2 •
               %span 0 views
@@ -286,8 +283,8 @@
       = link_to "Read All Insights", blog_posts_path, class: "btn-secondary", data: {testid: "homepage-read-all-insights"}
 
 / Final CTA Section
-%section.section{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
-  .section__container.text-center
+%section.section.section--full-width{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
+  .section__container.text-center.py-12
     %h2.text-3xl.sm:text-4xl.font-bold.text-white.mb-6
       Ready to Accelerate Your Development?
     %p.text-lg.text-gray-300.mb-8.max-w-2xl.mx-auto

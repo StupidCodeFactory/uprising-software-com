@@ -36,10 +36,10 @@ module MetaTaggable
     @og_type = 'article'
     @og_title = blog_post.title
     @og_description = description
-    @og_image = blog_post.featured_image_url || default_og_image
+    @og_image = blog_post.featured_image || default_og_image
     @twitter_title = blog_post.title
     @twitter_description = description
-    @twitter_image = blog_post.featured_image_url || default_og_image
+    @twitter_image = blog_post.featured_image || default_og_image
     @article_published_time = blog_post.published_at&.iso8601
     @article_modified_time = blog_post.updated_at&.iso8601
     @article_section = blog_post.category_label
@@ -178,7 +178,7 @@ module MetaTaggable
       "datePublished": blog_post.published_at&.iso8601,
       "dateModified": blog_post.updated_at&.iso8601,
       "url": blog_post_url(blog_post),
-      "image": blog_post.featured_image_url || default_og_image,
+      "image": blog_post.featured_image || default_og_image,
       "articleSection": blog_post.category_label,
       "keywords": blog_post.seo_keywords&.join(', ') || generate_blog_keywords(blog_post)
     }

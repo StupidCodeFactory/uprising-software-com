@@ -1,11 +1,19 @@
 class NewsletterSubscribersController < ApplicationController
+  include RecaptchaVerifiable
+  
   before_action :store_utm_params, only: [:create]
 
   def create
     @subscriber = NewsletterSubscriber.new(subscriber_params)
     @subscriber.utm_params = current_utm_params
 
-    if @subscriber.save
+    recaptcha_valid = verify_recaptcha_v3(
+      response_token: params['g-recaptcha-response'],
+      action: 'submit',
+      minimum_score: 0.3
+    )
+
+    if recaptcha_valid && @subscriber.save
       respond_to do |format|
         format.html { redirect_back(fallback_location: root_path, notice: 'Successfully subscribed to newsletter!') }
         format.turbo_stream { 

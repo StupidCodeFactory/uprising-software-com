@@ -67,15 +67,22 @@ module BlogPostsHelper
     
     doc.css('pre code').each do |code|
       # Try to detect language from class attribute
-      language = code.get('class')&.gsub('language-', '') || 'text'
+      language = code['class']&.gsub('language-', '') || 'text'
       
       begin
-        formatter = Rouge::Formatters::HTML.new
+        formatter = Rouge::Formatters::HTML.new(css_class: 'highlight')
         lexer = Rouge::Lexer.find(language) || Rouge::Lexers::PlainText.new
         highlighted = formatter.format(lexer.lex(code.content))
-        code.replace(highlighted)
-      rescue StandardError
-        # If highlighting fails, leave the code as is
+        
+        # Create a new div with highlight class to wrap the code
+        highlight_div = doc.document.create_element('div', class: 'highlight')
+        highlight_div.inner_html = highlighted
+        
+        # Replace the pre element with our highlighted div
+        code.parent.replace(highlight_div)
+      rescue StandardError => e
+        # If highlighting fails, leave the code as is but ensure proper styling
+        code.parent.add_class('highlight') if code.parent.name == 'pre'
       end
     end
     

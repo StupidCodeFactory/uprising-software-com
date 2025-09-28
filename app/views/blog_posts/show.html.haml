@@ -11,7 +11,7 @@
       .breadcrumb.flex.items-center.space-x-2.text-sm.text-gray-400.mb-8
         = link_to "Insights", blog_posts_path, class: "hover:text-white transition-colors"
         %span /
-        = link_to @blog_post.category.humanize, blog_posts_category_path(@blog_post.category), class: "hover:text-white transition-colors"
+        = link_to blog_post_category_label(@blog_post.category), blog_posts_category_blog_posts_path(@blog_post.category), class: "hover:text-white transition-colors"
         %span /
         %span.text-white.truncate= truncate(@blog_post.title, length: 50)
 
@@ -38,7 +38,7 @@
           .meta-item.flex.items-center
             %svg.w-4.h-4.mr-2{fill: "none", stroke: "currentColor", viewBox: "0 0 24 24"}
               %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", d: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"}
-            %span #{reading_time(@blog_post.content)} min read
+            %span= reading_time_text(@blog_post.reading_time)
 
         / Featured Image
         - if @blog_post.featured_image.present?
@@ -46,8 +46,8 @@
             %img.w-full.h-64.sm:h-80.lg:h-96.object-cover.rounded-xl.shadow-2xl{src: @blog_post.featured_image, alt: @blog_post.title}
 
       / Article Content
-      .article__content.prose.prose-lg.prose-invert.max-w-none.mb-12
-        = raw markdown(@blog_post.content)
+      .article__content.prose.prose-lg.prose-invert.max-w-none.mb-12{data: {controller: "code-highlight"}}
+        = raw markdown_to_html(@blog_post.content)
 
       / Article Footer
       .article__footer.border-t.border-gray-800.pt-8.mb-12
@@ -104,40 +104,42 @@
 
 / Related Posts
 - if @related_posts.any?
-  %section.section{class: "bg-gray-900/30"}
+  %section.section.py-16.sm:py-20.lg:py-24{class: "bg-gray-900/30"}
     .section__container
-      .max-w-4xl.mx-auto
+      .max-w-6xl.mx-auto
         .section__header.text-center.mb-12
           %h2.text-3xl.font-bold.text-white.mb-4
             Related Articles
           %p.text-lg.text-gray-400
-            Continue reading about #{@blog_post.category.humanize.downcase}
+            Continue reading about #{blog_post_category_label(@blog_post.category).downcase}
 
         .related-posts-grid.grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-3.gap-8
-          - @related_posts.each do |post|
-            .blog-card
+          - @related_posts.each_with_index do |post, index|
+            .blog-card.card.overflow-hidden.group.hover:shadow-xl.transition-all.duration-300{data: {testid: "related-blog-card-#{index}"}}
               - if post.featured_image.present?
                 .blog-card__image
                   = link_to blog_post_path(post) do
-                    %img.w-full.h-48.object-cover{src: post.featured_image, alt: post.title}
+                    %img{src: post.featured_image, alt: post.title, class: "w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"}
               - else
-                .blog-card__image.bg-gradient-to-br.from-blue-600.to-purple-600.flex.items-center.justify-center.h-48
+                .blog-card__image.bg-gradient-to-br.from-blue-600.to-blue-800.flex.items-center.justify-center.h-48.group-hover:from-blue-500.group-hover:to-blue-700.transition-all.duration-300
                   = link_to blog_post_path(post) do
-                    %svg.w-12.h-12.text-white{fill: "currentColor", viewBox: "0 0 24 24"}
+                    %svg.w-12.h-12.text-white.group-hover:scale-110.transition-transform.duration-300{fill: "currentColor", viewBox: "0 0 24 24"}
                       %path{d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"}
               
-              .blog-card__content
-                %span.blog-card__category= post.category
-                %h3.blog-card__title
+              .card__body.p-6
+                %span.blog-card__category.inline-block.px-3.py-1.bg-blue-600.text-white.text-xs.font-medium.rounded-full.mb-3= blog_post_category_label(post.category)
+                %h3.blog-card__title.text-xl.font-semibold.text-white.mb-3
                   = link_to post.title, blog_post_path(post), class: "hover:text-blue-400 transition-colors"
-                %p.blog-card__excerpt= truncate(post.excerpt, length: 100)
+                %p.blog-card__excerpt.text-gray-400.mb-4= truncate(post.excerpt, length: 120)
                 
-                .blog-card__meta
+                .blog-card__meta.flex.items-center.text-gray-500.text-sm.pt-4.border-t.border-gray-700
                   %time{datetime: post.published_at&.iso8601}
                     = post.published_at&.strftime("%B %d, %Y")
+                  %span.mx-2 •
+                  %span #{post.views_count} views
 
 / Newsletter CTA
-%section.section{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
+%section.section.py-16.sm:py-20.lg:py-24{class: "bg-gradient-to-r from-blue-900/40 to-purple-900/40"}
   .section__container
     .max-w-2xl.mx-auto.text-center
       %h2.text-3xl.font-bold.text-white.mb-4
@@ -164,7 +166,7 @@
     "@type": "BlogPosting",
     "headline": "#{j @blog_post.title}",
     "description": "#{j @blog_post.excerpt}",
-    "image": "#{@blog_post.featured_image.present? ? @blog_post.featured_image : asset_url('og-default.jpg')}",
+    "image": "#{@blog_post.featured_image.present? ? @blog_post.featured_image : 'https://via.placeholder.com/1200x630/1f2937/ffffff?text=Uprising+Software'}",
     "author": {
       "@type": "Person",
       "name": "Uprising Software Team"
@@ -174,7 +176,7 @@
       "name": "Uprising Software",
       "logo": {
         "@type": "ImageObject",
-        "url": "#{asset_url('logo.png')}"
+        "url": "https://via.placeholder.com/200x200/1f2937/ffffff?text=US"
       }
     },
     "datePublished": "#{@blog_post.published_at&.iso8601}",

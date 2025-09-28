@@ -1,88 +1,87 @@
+# spec/system/visual_design_spec.rb
 require 'rails_helper'
 
-RSpec.describe "Visual Design Quality", type: :system do
-  describe "Homepage Design - Before Fixes" do
+RSpec.describe "Homepage Visual Design", type: :system do
+  before do
+    driven_by(:selenium, using: :chrome, screen_size: [1440, 900])
+  end
+
+  describe "Homepage Spacing Issues Analysis" do
     before do
       visit root_path
     end
 
-    it "captures desktop layout for design review" do
+    it "captures desktop layout for spacing analysis - BEFORE fixes" do
       page.driver.browser.manage.window.resize_to(1440, 900)
-      sleep 2 # Allow page to fully load
-      page.save_screenshot("tmp/screenshots/homepage_desktop_before.png")
-
-      # Visual issues to identify:
-      # - Hero section alignment and spacing
-      # - Service cards grid layout
-      # - Typography hierarchy
-      # - Color contrast and visual balance
-      # - Overall professional appearance
+      
+      # Wait for page to fully load
+      sleep 2
+      
+      # Take full page screenshot to analyze spacing issues
+      page.save_screenshot("tmp/screenshots/homepage_desktop_before_spacing_fix.png")
+      
+      # Visual checks to perform:
+      # - Check vertical spacing between sections inside <main>
+      # - Identify sections that need margin separation
+      # - Ensure call-to-action sections remain full-width
+      # - Verify responsive behavior
     end
 
-    it "captures tablet layout for responsive review" do
+    it "captures tablet layout for spacing analysis - BEFORE fixes" do
       page.driver.browser.manage.window.resize_to(768, 1024)
+      
+      # Wait for responsive adjustments
       sleep 2
-      page.save_screenshot("tmp/screenshots/homepage_tablet_before.png")
-
-      # Tablet specific issues:
-      # - Content stacking behavior
-      # - Service cards responsive layout
-      # - Navigation behavior
+      
+      page.save_screenshot("tmp/screenshots/homepage_tablet_before_spacing_fix.png")
     end
 
-    it "captures mobile layout for responsive review" do
+    it "captures mobile layout for spacing analysis - BEFORE fixes" do
       page.driver.browser.manage.window.resize_to(375, 812)
+      
+      # Wait for responsive adjustments
       sleep 2
-      page.save_screenshot("tmp/screenshots/homepage_mobile_before.png")
-
-      # Mobile specific issues:
-      # - Content properly stacked
-      # - Touch targets adequately sized
-      # - Typography remains readable
-      # - Navigation collapses appropriately
+      
+      page.save_screenshot("tmp/screenshots/homepage_mobile_before_spacing_fix.png")
     end
   end
 
-  describe "Homepage Design - After Fixes" do
+  describe "Homepage Spacing After Fix Verification" do
     before do
       visit root_path
     end
 
-    it "captures desktop layout after fixes" do
+    it "captures desktop layout after spacing fixes - AFTER" do
       page.driver.browser.manage.window.resize_to(1440, 900)
-      sleep 2 # Allow page to fully load and styles to apply
-      page.save_screenshot("tmp/screenshots/homepage_desktop_after.png")
-
-      # Fixes verified:
-      # - Hero section properly styled with gradient background
-      # - Service cards have proper layout with icons, titles, and descriptions
-      # - Typography hierarchy is clear
-      # - Professional appearance achieved
-      # - All sections properly spaced and styled
+      
+      # Wait for page to fully load
+      sleep 2
+      
+      # Take screenshots to verify fixes
+      page.save_screenshot("tmp/screenshots/homepage_desktop_after_spacing_fix.png")
+      
+      # Visual verification:
+      # - Sections should have proper vertical spacing between them
+      # - Call-to-action sections should remain full-width
+      # - Content should be properly separated with breathing room
     end
 
-    it "captures tablet layout after fixes" do
+    it "captures tablet layout after spacing fixes - AFTER" do
       page.driver.browser.manage.window.resize_to(768, 1024)
+      
+      # Wait for responsive adjustments
       sleep 2
-      page.save_screenshot("tmp/screenshots/homepage_tablet_after.png")
-
-      # Tablet improvements:
-      # - Service cards properly responsive
-      # - Content flows correctly
-      # - Navigation remains functional
-      # - Professional appearance maintained
+      
+      page.save_screenshot("tmp/screenshots/homepage_tablet_after_spacing_fix.png")
     end
 
-    it "captures mobile layout after fixes" do
+    it "captures mobile layout after spacing fixes - AFTER" do
       page.driver.browser.manage.window.resize_to(375, 812)
+      
+      # Wait for responsive adjustments
       sleep 2
-      page.save_screenshot("tmp/screenshots/homepage_mobile_after.png")
-
-      # Mobile improvements:
-      # - Service cards stack properly
-      # - Hero section scales appropriately
-      # - Typography remains readable
-      # - Touch-friendly layout achieved
+      
+      page.save_screenshot("tmp/screenshots/homepage_mobile_after_spacing_fix.png")
     end
   end
 end

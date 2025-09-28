@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <%= render "shared/meta_tags" %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= yield :head %>
+
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+  <!-- Google Analytics 4 (replace with your GA4 measurement ID) -->
+  <% if Rails.env.production? %>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID', {
+        page_title: document.title,
+        page_location: window.location.href
+      });
+    </script>
+  <% end %>
+    <%= javascript_importmap_tags %>
+</head>
+
+<body class="h-full bg-gray-950 text-white font-sans antialiased" data-controller="theme">
+  <header class="header">
+    <nav class="nav" data-controller="mobile-menu">
+      <div class="nav__container">
+        <div class="nav__content">
+          <!-- Logo -->
+          <div class="nav__logo">
+            <%= link_to root_path, class: "nav__logo-link", data: { testid: "nav-logo" } do %>
+              Uprising Software
+            <% end %>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="nav__desktop">
+            <div class="nav__links">
+              <%= link_to "Services", services_path, class: "nav__link", data: { testid: "nav-services" } %>
+              <%= link_to "Case Studies", case_studies_path, class: "nav__link", data: { testid: "nav-case-studies" } %>
+              <%= link_to "Insights", blog_posts_path, class: "nav__link", data: { testid: "nav-insights" } %>
+              <%= link_to "Approach", approach_path, class: "nav__link", data: { testid: "nav-approach" } %>
+              <%= link_to "Contact", contact_path, class: "btn-primary ml-4", data: { testid: "nav-contact" } %>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <div class="nav__theme">
+            <button class="nav__theme-toggle" data-action="click->theme#toggle" data-testid="theme-toggle" type="button">
+              <span class="sr-only">Toggle theme</span>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="nav__mobile-toggle">
+            <button class="nav__mobile-button" data-action="click->mobile-menu#toggle" data-testid="mobile-menu-toggle" type="button">
+              <span class="sr-only">Open main menu</span>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                <path class="close-line hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="nav__mobile" data-mobile-menu-target="menu">
+          <div class="nav__mobile-content">
+            <%= link_to "Services", services_path, class: "nav__mobile-link", data: { testid: "mobile-nav-services" } %>
+            <%= link_to "Case Studies", case_studies_path, class: "nav__mobile-link", data: { testid: "mobile-nav-case-studies" } %>
+            <%= link_to "Insights", blog_posts_path, class: "nav__mobile-link", data: { testid: "mobile-nav-insights" } %>
+            <%= link_to "Approach", approach_path, class: "nav__mobile-link", data: { testid: "mobile-nav-approach" } %>
+            <%= link_to "Contact", contact_path, class: "btn-primary block text-center mt-4 mx-3", data: { testid: "mobile-nav-contact" } %>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <%= yield %>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__content">
+        <!-- Company Info -->
+        <div class="footer__company">
+          <div class="footer__logo">
+            <h3 class="footer__logo-title">Uprising Software</h3>
+          </div>
+          <p class="footer__description">
+            AI-enhanced software development. Ship production-ready code 3x faster with expert technical guidance.
+          </p>
+          <div class="footer__social">
+            <a class="footer__social-link" href="#">
+              <span class="sr-only">LinkedIn</span>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z"></path>
+              </svg>
+            </a>
+            <a class="footer__social-link" href="#">
+              <span class="sr-only">GitHub</span>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="footer__services">
+          <h4 class="footer__section-title">Services</h4>
+          <ul class="footer__list">
+            <li>
+              <%= link_to "AI-Accelerated Development", services_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Rapid Prototyping", services_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Technical Architecture", services_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Code Modernization", services_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Performance Optimization", services_path, class: "footer__link" %>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer__company-links">
+          <h4 class="footer__section-title">Company</h4>
+          <ul class="footer__list">
+            <li>
+              <%= link_to "About", approach_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Case Studies", case_studies_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Insights", blog_posts_path, class: "footer__link" %>
+            </li>
+            <li>
+              <%= link_to "Contact", contact_path, class: "footer__link" %>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer__newsletter">
+          <h4 class="footer__section-title">Stay Updated</h4>
+          <p class="footer__description">
+            Get insights on AI-enhanced development and industry best practices.
+          </p>
+          <%= form_with model: NewsletterSubscriber.new, url: newsletter_subscribers_path, local: false, data: { controller: "newsletter recaptcha", turbo_frame: "newsletter-form", recaptcha_sitekey_value: Recaptcha.configuration.site_key, recaptcha_action_value: "newsletter_signup" } do |form| %>
+            <%= turbo_frame_tag "newsletter-form" do %>
+              <div class="newsletter-form flex">
+                <%= form.email_field :email, placeholder: "Enter your email", class: "form-input flex-1 text-sm", data: { testid: "footer-newsletter-email" } %>
+                <% unless Rails.env.test? %>
+                  <button type="button" class="btn-secondary ml-2 px-4 py-2 text-sm g-recaptcha" data-action="newsletter_signup" data-testid="footer-newsletter-submit">
+                    Subscribe
+                  </button>
+                <% end %>
+                <% if Rails.env.test? %>
+                  <%= form.submit "Subscribe", class: "btn-secondary ml-2 px-4 py-2 text-sm", data: { action: "click->newsletter#submit", testid: "footer-newsletter-submit" } %>
+                <% end %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © <%= Date.current.year %> Uprising Software. All rights reserved.
+        </p>
+        <div class="footer__legal">
+          <%= link_to "Privacy Policy", privacy_policy_path, class: "footer__link" %>
+          <%= link_to "Terms", terms_path, class: "footer__link" %>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" data-controller="scroll-to-top" data-testid="back-to-top">
+    <span class="sr-only">Back to top</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+</body>
+</html>

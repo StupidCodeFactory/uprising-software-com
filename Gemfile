@@ -35,7 +35,7 @@ gem "kaminari"
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
-
+gem "dotenv-rails"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
@@ -66,14 +66,13 @@ group :development, :test do
   # Testing framework
   gem "rspec-rails"
   gem "factory_bot_rails"
-  gem "capybara-screenshot"
   gem "database_cleaner-active_record"
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  
+
   # Development tools
   gem "letter_opener"
   gem "bullet"
@@ -85,6 +84,7 @@ group :test do
   gem "capybara"
   gem "capybara-screenshot"
   gem "selenium-webdriver"
-  gem "database_cleaner-active_record"
   gem "faker"
 end
+
+gem "importmap-rails", "~> 2.2"

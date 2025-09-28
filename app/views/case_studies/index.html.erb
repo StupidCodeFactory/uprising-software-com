@@ -1,0 +1,329 @@
+<% content_for :title, "Case Studies - Client Success Stories | Uprising Software" %>
+<% content_for :meta_description, "Discover how we've helped companies like Deliveroo, BP, and UK Government accelerate their development, reduce costs, and scale efficiently with AI-enhanced software development." %>
+
+<!-- Hero Section -->
+<section class="case-studies-hero">
+  <div class="case-studies-hero__content">
+    <h1 class="case-studies-hero__title">
+      Client <span class="text-gradient">Success Stories</span>
+    </h1>
+    <p class="case-studies-hero__subtitle">
+      Discover how we've helped companies accelerate their development, reduce costs, and scale efficiently with our AI-enhanced methodology.
+    </p>
+  </div>
+</section>
+
+<!-- Stats Overview -->
+<section class="case-studies-stats">
+  <div class="case-studies-stats__container">
+    <div class="case-studies-stats__grid">
+      <div class="case-studies-stat">
+        <div class="case-studies-stat__value">50+</div>
+        <div class="case-studies-stat__label">Projects Delivered</div>
+      </div>
+      <div class="case-studies-stat">
+        <div class="case-studies-stat__value">£5M+</div>
+        <div class="case-studies-stat__label">Cost Savings Generated</div>
+      </div>
+      <div class="case-studies-stat">
+        <div class="case-studies-stat__value">3x</div>
+        <div class="case-studies-stat__label">Average Speed Improvement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Container -->
+<div class="case-studies-container">
+  <!-- Featured Case Studies -->
+  <section class="section__container">
+    <div class="section__header text-center mb-12">
+      <h2 class="section__title">Featured Success Stories</h2>
+      <p class="section__subtitle">
+        In-depth looks at how we've transformed businesses through AI-enhanced development.
+      </p>
+    </div>
+    
+    <div class="featured-case-studies">
+      <!-- Deliveroo Case Study -->
+      <div class="featured-case-study" data-testid="featured-case-study-deliveroo">
+        <div class="featured-case-study__image featured-case-study__image--deliveroo">
+          <div class="featured-case-study__logo">Deliveroo</div>
+        </div>
+        
+        <div class="featured-case-study__content">
+          <div class="featured-case-study__badge">
+            Performance Optimization
+          </div>
+          <h3 class="featured-case-study__title">
+            Deliveroo: Scaling to 10M+ Daily Orders
+          </h3>
+          <p class="featured-case-study__description">
+            How we optimized Deliveroo's order processing system to handle 10M+ daily orders with 40% improved performance and 60% reduced infrastructure costs.
+          </p>
+          
+          <div class="featured-case-study__metrics">
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">40%</span>
+              <span class="featured-case-study__metric-label">Performance Boost</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">60%</span>
+              <span class="featured-case-study__metric-label">Cost Reduction</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">10M+</span>
+              <span class="featured-case-study__metric-label">Daily Orders</span>
+            </div>
+          </div>
+          
+          <%= link_to "Read Full Case Study", case_study_path("deliveroo-scaling"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-deliveroo" } %>
+        </div>
+      </div>
+
+      <!-- BP Case Study -->
+      <div class="featured-case-study" data-testid="featured-case-study-bp">
+        <div class="featured-case-study__image featured-case-study__image--bp">
+          <div class="featured-case-study__logo">BP</div>
+        </div>
+        
+        <div class="featured-case-study__content">
+          <div class="featured-case-study__badge">
+            Code Modernization
+          </div>
+          <h3 class="featured-case-study__title">
+            BP: Enterprise Code Review & Modernization
+          </h3>
+          <p class="featured-case-study__description">
+            Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60% and improving security compliance.
+          </p>
+          
+          <div class="featured-case-study__metrics">
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">60%</span>
+              <span class="featured-case-study__metric-label">Debt Reduction</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">50%</span>
+              <span class="featured-case-study__metric-label">Faster Deployments</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">100%</span>
+              <span class="featured-case-study__metric-label">Security Compliance</span>
+            </div>
+          </div>
+          
+          <%= link_to "Read Full Case Study", case_study_path("bp-code-review"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-bp" } %>
+        </div>
+      </div>
+
+      <!-- UK Government Case Study -->
+      <div class="featured-case-study" data-testid="featured-case-study-uk-government">
+        <div class="featured-case-study__image featured-case-study__image--uk-gov">
+          <div class="featured-case-study__logo">UK Gov</div>
+        </div>
+        
+        <div class="featured-case-study__content">
+          <div class="featured-case-study__badge">
+            Digital Transformation
+          </div>
+          <h3 class="featured-case-study__title">
+            UK Government: Digital Transformation
+          </h3>
+          <p class="featured-case-study__description">
+            Modernized legacy government systems to improve citizen services, reduce operational costs by 50%, and enhance security compliance.
+          </p>
+          
+          <div class="featured-case-study__metrics">
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">50%</span>
+              <span class="featured-case-study__metric-label">Cost Reduction</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">80%</span>
+              <span class="featured-case-study__metric-label">Faster Processing</span>
+            </div>
+            <div class="featured-case-study__metric">
+              <span class="featured-case-study__metric-value">2M+</span>
+              <span class="featured-case-study__metric-label">Citizens Served</span>
+            </div>
+          </div>
+          
+          <%= link_to "Read Full Case Study", case_study_path("uk-government-transformation"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-uk-government" } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Case Studies -->
+  <section class="additional-case-studies">
+    <h2 class="additional-case-studies__title">More Success Stories</h2>
+    <div class="additional-case-studies__grid">
+      
+      <!-- FinTech Startup Case Study Card -->
+      <div class="case-study-card" data-testid="case-study-card-fintech-startup">
+        <div class="case-study-card__image">
+          <div class="case-study-card__logo">FinTech</div>
+        </div>
+        <div class="case-study-card__content">
+          <div class="case-study-tag">MVP Development</div>
+          <h3 class="case-study-card__title">FinTech Startup: MVP to Series A</h3>
+          <p class="case-study-card__description">
+            Built production-ready MVP in 6 weeks, helping secure £2M Series A funding.
+          </p>
+          <div class="case-study-card__metrics">
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">6 weeks</div>
+              <div class="case-study-card__metric-label">to MVP</div>
+            </div>
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">£2M</div>
+              <div class="case-study-card__metric-label">Funding Raised</div>
+            </div>
+          </div>
+          <%= link_to "Coming Soon", "#", class: "btn-outline btn--disabled", data: { testid: "case-study-cta-fintech-startup" } %>
+        </div>
+      </div>
+
+      <!-- E-commerce Platform Case Study Card -->
+      <div class="case-study-card" data-testid="case-study-card-ecommerce-platform">
+        <div class="case-study-card__image">
+          <div class="case-study-card__logo">E-commerce</div>
+        </div>
+        <div class="case-study-card__content">
+          <div class="case-study-tag">Platform Migration</div>
+          <h3 class="case-study-card__title">E-commerce Platform: Zero-Downtime Migration</h3>
+          <p class="case-study-card__description">
+            Migrated high-traffic e-commerce platform with zero downtime and 3x performance improvement.
+          </p>
+          <div class="case-study-card__metrics">
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">0 min</div>
+              <div class="case-study-card__metric-label">Downtime</div>
+            </div>
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">3x</div>
+              <div class="case-study-card__metric-label">Performance</div>
+            </div>
+          </div>
+          <%= link_to "Coming Soon", "#", class: "btn-outline btn--disabled", data: { testid: "case-study-cta-ecommerce-platform" } %>
+        </div>
+      </div>
+
+      <!-- Healthcare Provider Case Study Card -->
+      <div class="case-study-card" data-testid="case-study-card-healthcare-provider">
+        <div class="case-study-card__image">
+          <div class="case-study-card__logo">Healthcare</div>
+        </div>
+        <div class="case-study-card__content">
+          <div class="case-study-tag">Compliance & Security</div>
+          <h3 class="case-study-card__title">Healthcare Provider: HIPAA Compliance</h3>
+          <p class="case-study-card__description">
+            Implemented HIPAA-compliant patient management system with end-to-end encryption.
+          </p>
+          <div class="case-study-card__metrics">
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">100%</div>
+              <div class="case-study-card__metric-label">HIPAA Compliant</div>
+            </div>
+            <div class="case-study-card__metric">
+              <div class="case-study-card__metric-value">50K+</div>
+              <div class="case-study-card__metric-label">Patients</div>
+            </div>
+          </div>
+          <%= link_to "Coming Soon", "#", class: "btn-outline btn--disabled", data: { testid: "case-study-cta-healthcare-provider" } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section__container testimonials-section">
+    <div class="section__header text-center">
+      <h2 class="section__title">What Our Clients Say</h2>
+      <p class="section__subtitle">
+        Hear from the teams we've worked with about their experience.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      <!-- Deliveroo Testimonial -->
+      <div class="testimonial card p-8" data-testid="testimonial-deliveroo">
+        <div class="testimonial__content mb-6">
+          <blockquote class="testimonial__quote">
+            "Uprising Software transformed our development process. Their AI-enhanced approach delivered results 3x faster than our previous team, and the code quality was exceptional."
+          </blockquote>
+        </div>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar testimonial__avatar--green">L</div>
+          <div class="testimonial__info">
+            <p class="testimonial__name">Lars Nielsen</p>
+            <p class="testimonial__role">Engineering Manager, Deliveroo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BP Testimonial -->
+      <div class="testimonial card p-8" data-testid="testimonial-bp">
+        <div class="testimonial__content mb-6">
+          <blockquote class="testimonial__quote">
+            "The technical expertise and professionalism shown during our code modernization project was outstanding. They reduced our technical debt significantly while maintaining business continuity."
+          </blockquote>
+        </div>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar testimonial__avatar--blue">S</div>
+          <div class="testimonial__info">
+            <p class="testimonial__name">Sarah Virtanen</p>
+            <p class="testimonial__role">Team Lead, BP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- UK Government Testimonial -->
+      <div class="testimonial card p-8" data-testid="testimonial-uk-government">
+        <div class="testimonial__content mb-6">
+          <blockquote class="testimonial__quote">
+            "Working with Uprising Software on our digital transformation was a game-changer. They brought modern practices to our legacy systems while ensuring security and compliance."
+          </blockquote>
+        </div>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar testimonial__avatar--purple">J</div>
+          <div class="testimonial__info">
+            <p class="testimonial__name">James Wilson</p>
+            <p class="testimonial__role">Delivery Manager, UK Government</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FinTech Startup Testimonial -->
+      <div class="testimonial card p-8" data-testid="testimonial-fintech-startup">
+        <div class="testimonial__content mb-6">
+          <blockquote class="testimonial__quote">
+            "From concept to Series A in 6 months. Their rapid prototyping approach and technical excellence gave us the confidence to scale quickly and secure funding."
+          </blockquote>
+        </div>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar testimonial__avatar--red">M</div>
+          <div class="testimonial__info">
+            <p class="testimonial__name">Maria Rodriguez</p>
+            <p class="testimonial__role">CEO, FinTech Startup</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-section__container">
+      <h2 class="cta-section__title">Ready to Be Our Next Success Story?</h2>
+      <p class="cta-section__subtitle">
+        Join innovative companies that have accelerated their development and achieved their goals with our AI-enhanced methodology.
+      </p>
+      <div class="cta-section__buttons">
+        <%= link_to "Start Your Project", contact_path, class: "btn-primary btn--lg", data: { testid: "case-studies-cta-start-project" } %>
+        <%= link_to "Schedule Discovery Call", contact_path, class: "btn-outline btn--lg", data: { testid: "case-studies-cta-schedule-call" } %>
+      </div>
+    </div>
+  </section>
+</div>
