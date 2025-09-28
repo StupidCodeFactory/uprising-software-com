@@ -2,6 +2,7 @@
 
 /* Comprehensive BEM Component System for Uprising Software */
 @layer components {
+  @reference "tailwindcss";
   .btn-primary {
     @apply inline-flex items-center px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-105;
   }
@@ -67,6 +68,10 @@
 
   .btn--info {
     @apply bg-cyan-600 text-white hover:bg-cyan-700 focus:ring-cyan-500;
+  }
+
+  .btn-primary--full {
+    @apply w-full justify-center;
   }
 
   /* Enhanced Card System */
@@ -219,11 +224,20 @@
 
   /* Hero Section Styles */
   .hero {
-    @apply relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
+    @apply relative flex items-center justify-center overflow-hidden;
+    min-height: 60vh;
+  }
+
+  .hero--gradient-primary {
+    @apply bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
   }
 
   .hero__background {
     @apply absolute inset-0 bg-black/40;
+  }
+
+  .hero__container {
+    @apply relative z-10 h-full flex items-center justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .hero__content {
@@ -253,11 +267,15 @@
 
   /* Section Styles */
   .section {
-    @apply py-16 sm:py-20 lg:py-24 bg-gray-950;
+    @apply py-6 sm:py-16 lg:py-20;
+  }
+
+  .section--last {
+    @apply pb-12 sm:pb-16 lg:pb-20;
   }
 
   .section__container {
-    @apply max-w-7xl mx-auto px-6 lg:px-8 bg-gray-950;
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
   }
 
   .section__header {
@@ -272,9 +290,13 @@
     @apply text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto;
   }
 
+  .section__subtitle--center {
+    @apply text-center mb-12 font-medium;
+  }
+
   /* Service Card Styles */
   .services-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12;
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-12;
   }
 
   .service-card {
@@ -541,7 +563,7 @@
 
   /* Main Layout Component */
   .main {
-    @apply min-h-screen pt-16 px-4 sm:px-6 lg:px-8;
+    @apply min-h-screen pt-16;
   }
 
   /* Back to Top Button */
@@ -832,5 +854,242 @@
     .cta-section__buttons {
       @apply flex-col gap-3;
     }
+  }
+
+  /* Service Detail Components */
+  .service-detail {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-8 transition-all duration-300 hover:border-gray-700 hover:shadow-xl;
+  }
+
+  .service-detail__header {
+    @apply flex items-start mb-6;
+  }
+
+  .service-detail__icon {
+    @apply w-16 h-16 rounded-xl flex items-center justify-center mr-6 flex-shrink-0;
+  }
+
+  .service-detail__icon--blue {
+    @apply bg-blue-600;
+  }
+
+  .service-detail__icon--green {
+    @apply bg-green-600;
+  }
+
+  .service-detail__icon--purple {
+    @apply bg-purple-600;
+  }
+
+  .service-detail__icon--orange {
+    @apply bg-orange-600;
+  }
+
+  .service-detail__title-section {
+    @apply flex-1;
+  }
+
+  .service-detail__title {
+    @apply text-2xl font-bold text-white mb-2;
+  }
+
+  .service-detail__tagline {
+    @apply font-medium mb-4;
+  }
+
+  .service-detail__description {
+    @apply text-gray-400 mb-6 leading-relaxed;
+  }
+
+  .service-detail__features {
+    @apply mb-8;
+  }
+
+  .service-detail__features-title {
+    @apply text-lg font-semibold text-white mb-4;
+  }
+
+  .service-detail__features-list {
+    @apply space-y-3;
+  }
+
+  .service-detail__feature-item {
+    @apply flex items-start;
+  }
+
+  .service-detail__feature-text {
+    @apply text-gray-300;
+  }
+
+  .service-detail__pricing {
+    @apply border rounded-lg p-4 mb-6;
+  }
+
+  .service-detail__pricing--blue {
+    @apply border-blue-800 bg-blue-900/20;
+  }
+
+  .service-detail__pricing--green {
+    @apply border-green-800 bg-green-900/20;
+  }
+
+  .service-detail__pricing--purple {
+    @apply border-purple-800 bg-purple-900/20;
+  }
+
+  .service-detail__pricing--orange {
+    @apply border-orange-800 bg-orange-900/20;
+  }
+
+  .service-detail__price {
+    @apply font-semibold mb-1;
+  }
+
+  .service-detail__pricing--blue .service-detail__price {
+    @apply text-blue-300;
+  }
+
+  .service-detail__pricing--green .service-detail__price {
+    @apply text-green-300;
+  }
+
+  .service-detail__pricing--purple .service-detail__price {
+    @apply text-purple-300;
+  }
+
+  .service-detail__pricing--orange .service-detail__price {
+    @apply text-orange-300;
+  }
+
+  .service-detail__price-note {
+    @apply text-sm text-gray-400;
+  }
+
+  /* Additional Services Components */
+  .additional-services-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8;
+  }
+
+  .additional-service {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-6 transition-all duration-300 hover:border-gray-700 hover:shadow-xl;
+  }
+
+  .additional-service__header {
+    @apply flex items-center mb-4;
+  }
+
+  .additional-service__icon {
+    @apply w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4;
+  }
+
+  .additional-service__content {
+    @apply flex-1;
+  }
+
+  .additional-service__title {
+    @apply text-xl font-semibold text-white mb-3;
+  }
+
+  .additional-service__description {
+    @apply text-gray-400 mb-4 leading-relaxed;
+  }
+
+  .additional-service__price {
+    @apply font-medium text-blue-400;
+  }
+
+  /* Process Timeline Components */
+  .process-timeline {
+    @apply relative;
+  }
+
+  .timeline-line {
+    @apply absolute transform w-0.5 h-full hidden md:block left-1/2 -translate-x-0.5 bg-gradient-to-b from-blue-500 to-purple-500;
+  }
+
+  .process-steps {
+    @apply space-y-12;
+  }
+
+  .process-step {
+    @apply flex flex-col md:flex-row items-center relative;
+  }
+
+  .process-step--right {
+    @apply md:flex-row-reverse;
+  }
+
+  .process-step__number {
+    @apply w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg mb-4 md:mb-0 flex-shrink-0 relative z-10;
+  }
+
+  .process-step--left .process-step__number {
+    @apply md:mr-8;
+  }
+
+  .process-step--right .process-step__number {
+    @apply md:ml-8;
+  }
+
+  .process-step__number--purple {
+    @apply bg-purple-600;
+  }
+
+  .process-step__content {
+    @apply flex-1 text-center;
+  }
+
+  .process-step--left .process-step__content {
+    @apply md:text-left;
+  }
+
+  .process-step--right .process-step__content {
+    @apply md:text-right;
+  }
+
+  .process-step__title {
+    @apply text-xl font-semibold text-white mb-3;
+  }
+
+  .process-step__description {
+    @apply text-gray-400 mb-4 leading-relaxed;
+  }
+
+  .process-step__list {
+    @apply text-sm text-gray-500 space-y-1;
+  }
+
+  /* Section Modifiers */
+  .section--gray {
+    @apply bg-gray-900/30;
+  }
+
+  .section--light {
+    @apply bg-blue-950/60;
+  }
+
+  .section--dark {
+    @apply bg-gray-950;
+  }
+
+  /* Client Logos Components */
+  .client-logos {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center;
+  }
+
+  .client-logo-card {
+    @apply flex items-center justify-center p-6 bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl border border-gray-700/50 hover:border-blue-500/30 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 w-full h-24 backdrop-blur-sm;
+  }
+
+  .client-logo-card:hover {
+    @apply transform scale-105;
+  }
+
+  .client-logo-text {
+    @apply text-base font-bold text-gray-200 text-center tracking-wide;
+  }
+
+  .client-logo-card:hover .client-logo-text {
+    @apply text-white;
   }
 }

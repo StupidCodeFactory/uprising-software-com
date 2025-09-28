@@ -1,0 +1,408 @@
+<% content_for :title, "AI-Enhanced Software Development Services | Uprising Software" %>
+<% content_for :meta_description, "Expert software development services with AI acceleration. Rails consulting, MVP development, technical architecture, code modernization, and performance optimization." %>
+
+<!-- Hero Section -->
+<section class="hero hero--gradient-primary">
+  <div class="hero__background"></div>
+  <div class="hero__container">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        AI-Enhanced Development
+        <span class="text-gradient">Services</span>
+      </h1>
+      <p class="hero__subtitle">
+        We leverage cutting-edge AI tools and battle-tested methodologies to deliver production-ready software 3x faster than traditional development approaches.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Services Grid -->
+<section class="section section--light">
+  <div class="section__container">
+    <div class="services-grid">
+      
+      <!-- AI-Accelerated Development -->
+      <div class="service-detail" data-testid="service-detail-ai-accelerated">
+        <div class="service-detail__header">
+          <div class="service-detail__icon service-detail__icon--blue">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div class="service-detail__title-section">
+            <h2 class="service-detail__title">AI-Accelerated Development</h2>
+            <p class="service-detail__tagline text-blue-400">Ship features 3x faster with AI assistance</p>
+          </div>
+        </div>
+        
+        <p class="service-detail__description">
+          Leverage advanced AI pair programming, automated code generation, and intelligent testing to accelerate your development cycle while maintaining enterprise-grade quality standards.
+        </p>
+        
+        <div class="service-detail__features">
+          <h3 class="service-detail__features-title">What's Included:</h3>
+          <ul class="service-detail__features-list">
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">AI-powered code generation and optimization</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Automated testing and quality assurance</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Intelligent refactoring and performance optimization</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Real-time code review and security analysis</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="service-detail__pricing service-detail__pricing--blue">
+          <p class="service-detail__price">Starting from £25k/month</p>
+          <p class="service-detail__price-note">Fixed-scope projects available</p>
+        </div>
+        
+        <%= link_to "Get Started", contact_path, class: "btn-primary btn-primary--full", data: { testid: "service-cta-ai-accelerated" } %>
+      </div>
+
+      <!-- Rapid Prototyping -->
+      <div class="service-detail" data-testid="service-detail-rapid-prototyping">
+        <div class="service-detail__header">
+          <div class="service-detail__icon service-detail__icon--green">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 7v10c0 5.55 3.84 9.739 9 11 5.16-1.261 9-5.45 9-11V7l-10-5z"/>
+            </svg>
+          </div>
+          <div class="service-detail__title-section">
+            <h2 class="service-detail__title">Rapid Prototyping</h2>
+            <p class="service-detail__tagline text-green-400">From idea to working prototype in 2-4 weeks</p>
+          </div>
+        </div>
+        
+        <p class="service-detail__description">
+          Validate your concept quickly with a production-ready prototype. Perfect for testing market fit, securing funding, or demonstrating proof of concept to stakeholders.
+        </p>
+        
+        <div class="service-detail__features">
+          <h3 class="service-detail__features-title">What's Included:</h3>
+          <ul class="service-detail__features-list">
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Core feature implementation and user flows</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Responsive design and modern UI/UX</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Cloud deployment and basic infrastructure</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Analytics integration and user feedback tools</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="service-detail__pricing service-detail__pricing--green">
+          <p class="service-detail__price">Starting from £15k fixed price</p>
+          <p class="service-detail__price-note">2-4 week delivery timeline</p>
+        </div>
+        
+        <%= link_to "Get Started", contact_path, class: "btn-primary w-full justify-center", data: { testid: "service-cta-rapid-prototyping" } %>
+      </div>
+
+      <!-- Technical Architecture -->
+      <div class="service-detail card p-8" data-testid="service-detail-technical-architecture">
+        <div class="service-detail__header flex items-start mb-6">
+          <div class="service-detail__icon w-16 h-16 bg-purple-600 rounded-xl flex items-center justify-center mr-6 flex-shrink-0">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="service-detail__title-section">
+            <h2 class="service-detail__title">Technical Architecture</h2>
+            <p class="service-detail__tagline text-purple-400">Enterprise-grade system design that scales</p>
+          </div>
+        </div>
+        
+        <p class="service-detail__description">
+          Design robust, scalable architectures that grow from startup to enterprise scale. Our battle-tested patterns ensure your system can handle millions of users without technical debt.
+        </p>
+        
+        <div class="service-detail__features">
+          <h3 class="service-detail__features-title">What's Included:</h3>
+          <ul class="service-detail__features-list">
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">System architecture design and documentation</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Database design and optimization strategies</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Scalability and performance planning</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Security architecture and compliance framework</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="service-detail__pricing service-detail__pricing--purple">
+          <p class="service-detail__price">Starting from £10k fixed price</p>
+          <p class="service-detail__price-note">1-2 week delivery timeline</p>
+        </div>
+        
+        <%= link_to "Get Started", contact_path, class: "btn-primary w-full justify-center", data: { testid: "service-cta-technical-architecture" } %>
+      </div>
+
+      <!-- Code Modernization -->
+      <div class="service-detail card p-8" data-testid="service-detail-code-modernization">
+        <div class="service-detail__header flex items-start mb-6">
+          <div class="service-detail__icon w-16 h-16 bg-orange-600 rounded-xl flex items-center justify-center mr-6 flex-shrink-0">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+          <div class="service-detail__title-section">
+            <h2 class="service-detail__title">Code Modernization</h2>
+            <p class="service-detail__tagline text-orange-400">Transform legacy systems into modern applications</p>
+          </div>
+        </div>
+        
+        <p class="service-detail__description">
+          Breathe new life into legacy systems with modern architectures, improved performance, and enhanced maintainability. Reduce technical debt while preserving business logic.
+        </p>
+        
+        <div class="service-detail__features">
+          <h3 class="service-detail__features-title">What's Included:</h3>
+          <ul class="service-detail__features-list">
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Legacy code analysis and refactoring plan</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Modern framework migration (Rails 8, React, etc.)</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Database optimization and migration</span>
+            </li>
+            <li class="service-detail__feature-item">
+              <%= render "shared/check_icon" %>
+              <span class="service-detail__feature-text">Modern testing and CI/CD implementation</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="service-detail__pricing service-detail__pricing--orange">
+          <p class="service-detail__price">Starting from £30k</p>
+          <p class="service-detail__price-note">Depends on system complexity</p>
+        </div>
+        
+        <%= link_to "Get Started", contact_path, class: "btn-primary w-full justify-center", data: { testid: "service-cta-code-modernization" } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Additional Services -->
+<section class="section section--dark">
+  <div class="section__container">
+    <div class="section__header">
+      <h2 class="section__title">Additional Services</h2>
+      <p class="section__subtitle">
+        Comprehensive support for all aspects of your technical journey.
+      </p>
+    </div>
+
+    <div class="additional-services-grid">
+      <div class="additional-service" data-testid="additional-service-technical-advisory">
+        <div class="additional-service__header">
+          <div class="additional-service__icon">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="additional-service__content">
+          <h3 class="additional-service__title">Technical Advisory</h3>
+          <p class="additional-service__description">
+            Strategic guidance for CTOs and technical leads. Technology roadmaps, team scaling advice, and architectural decisions.
+          </p>
+          <p class="additional-service__price">£200/hour or monthly retainer from £5k</p>
+        </div>
+      </div>
+
+      <div class="additional-service" data-testid="additional-service-performance-optimization">
+        <div class="additional-service__header">
+          <div class="additional-service__icon">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="additional-service__content">
+          <h3 class="additional-service__title">Performance Optimization</h3>
+          <p class="additional-service__description">
+            Identify bottlenecks and optimize applications for speed, scalability, and cost efficiency. Includes monitoring setup.
+          </p>
+          <p class="additional-service__price text-green-400">From £8k fixed price</p>
+        </div>
+      </div>
+
+      <div class="additional-service" data-testid="additional-service-security-audit">
+        <div class="additional-service__header">
+          <div class="additional-service__icon">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="additional-service__content">
+          <h3 class="additional-service__title">Security Audit & Compliance</h3>
+          <p class="additional-service__description">
+            Comprehensive security assessment and compliance implementation for GDPR, SOC 2, and industry standards.
+          </p>
+          <p class="additional-service__price text-purple-400">From £12k fixed price</p>
+        </div>
+      </div>
+
+      <div class="additional-service" data-testid="additional-service-emergency-support">
+        <div class="additional-service__header">
+          <div class="additional-service__icon">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="additional-service__content">
+          <h3 class="additional-service__title">Emergency Support</h3>
+          <p class="additional-service__description">
+            Critical issue resolution, downtime recovery, and emergency technical support with 2-hour response SLA.
+          </p>
+          <p class="additional-service__price text-red-400">£500/hour, 24/7 availability</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="section section--light">
+  <div class="section__container">
+    <div class="section__header">
+      <h2 class="section__title">Our Development Process</h2>
+      <p class="section__subtitle">
+        Battle-tested methodology that combines agile principles with AI-enhanced development practices.
+      </p>
+    </div>
+
+    <div class="process-timeline">
+      <!-- Timeline line -->
+      <div class="timeline-line"></div>
+
+      <div class="process-steps">
+        <div class="process-step process-step--left">
+          <div class="process-step__number">1</div>
+          <div class="process-step__content">
+            <h3 class="process-step__title">Discovery & Requirements Analysis</h3>
+            <p class="process-step__description">
+              Deep dive into your business goals, technical requirements, and constraints. We map out user journeys and define success metrics.
+            </p>
+            <ul class="process-step__list">
+              <li>• Stakeholder interviews and requirement gathering</li>
+              <li>• Technical architecture assessment</li>
+              <li>• Project scope and timeline definition</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-step process-step--right">
+          <div class="process-step__number">2</div>
+          <div class="process-step__content">
+            <h3 class="process-step__title">Design & Architecture Planning</h3>
+            <p class="process-step__description">
+              Create detailed system architecture, database design, and user experience wireframes with your team's input and approval.
+            </p>
+            <ul class="process-step__list">
+              <li>• System architecture and database design</li>
+              <li>• UI/UX wireframes and user flow mapping</li>
+              <li>• Technical specification documentation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-step process-step--left">
+          <div class="process-step__number">3</div>
+          <div class="process-step__content">
+            <h3 class="process-step__title">AI-Enhanced Development</h3>
+            <p class="process-step__description">
+              Build features using AI-powered code generation while maintaining human oversight for quality, security, and best practices.
+            </p>
+            <ul class="process-step__list">
+              <li>• Sprint-based development with weekly demos</li>
+              <li>• Continuous integration and automated testing</li>
+              <li>• Regular code reviews and quality assurance</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-step process-step--right">
+          <div class="process-step__number">4</div>
+          <div class="process-step__content">
+            <h3 class="process-step__title">Testing & Deployment</h3>
+            <p class="process-step__description">
+              Comprehensive testing across devices and browsers, followed by production deployment with monitoring and documentation.
+            </p>
+            <ul class="process-step__list">
+              <li>• Automated and manual testing across platforms</li>
+              <li>• Production deployment and infrastructure setup</li>
+              <li>• Documentation and team training</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-step process-step--left">
+          <div class="process-step__number process-step__number--purple">5</div>
+          <div class="process-step__content">
+            <h3 class="process-step__title">Launch & Ongoing Support</h3>
+            <p class="process-step__description">
+              Monitor performance, provide support, and plan future enhancements based on user feedback and business growth.
+            </p>
+            <ul class="process-step__list">
+              <li>• Performance monitoring and optimization</li>
+              <li>• Bug fixes and maintenance support</li>
+              <li>• Feature roadmap and enhancement planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-section__container">
+    <h2 class="cta-section__title">Ready to Accelerate Your Development?</h2>
+    <p class="cta-section__subtitle">
+      Join innovative companies using AI-enhanced development to ship faster and scale efficiently.
+    </p>
+    <div class="cta-section__buttons">
+      <%= link_to "Start Your Project", contact_path, class: "btn-primary text-lg px-8 py-4 glow", data: { testid: "services-cta-start-project" } %>
+      <%= link_to "View Case Studies", case_studies_path, class: "btn-outline text-lg px-8 py-4", data: { testid: "services-cta-view-case-studies" } %>
+    </div>
+  </div>
+</section>
