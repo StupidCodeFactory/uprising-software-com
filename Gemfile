@@ -22,7 +22,7 @@ gem "image_processing"
 gem "propshaft"
 
 # Content Management
-gem "lexxy", "~> 0.1.4.beta"
+gem "lexxy", "~> 0.1.13.beta"
 gem "redcarpet"
 gem "rouge"
 gem "nokogiri"
