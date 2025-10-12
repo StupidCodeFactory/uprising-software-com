@@ -1,66 +1,68 @@
 - content_for :title, "Dashboard"
 
-.max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.py-8
-  %h1.text-3xl.font-bold.text-gray-900.mb-8 Admin Dashboard
+.admin-dashboard
+  .admin-dashboard__header
+    %h1.admin-dashboard__title Admin Dashboard
+    %p.admin-dashboard__subtitle Manage your content and track performance
   
   / Quick Stats
-  .grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-4.gap-6.mb-8
+  .admin-stats-grid
     / Blog Posts
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-blue-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--blue
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H14" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Total Posts
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.count
+              %dt.admin-stat-card__label Total Posts
+              %dd.admin-stat-card__value= BlogPost.count
     
     / Published Posts
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-green-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--green
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Published
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.published.count
+              %dt.admin-stat-card__label Published
+              %dd.admin-stat-card__value= BlogPost.published.count
     
     / Draft Posts
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-yellow-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--yellow
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Drafts
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.drafted.count
+              %dt.admin-stat-card__label Drafts
+              %dd.admin-stat-card__value= BlogPost.drafted.count
     
     / Total Views
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-purple-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--purple
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M15 12a3 3 0 11-6 0 3 3 0 016 0z" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Total Views
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.sum(:views_count)
+              %dt.admin-stat-card__label Total Views
+              %dd.admin-stat-card__value= BlogPost.sum(:views_count)
   
   / Quick Actions
-  .grid.grid-cols-1.lg:grid-cols-2.gap-8.mb-8
+  .admin-content-grid
     / Recent Blog Posts
-    .bg-white.shadow.rounded-lg
-      .px-6.py-4.border-b.border-gray-200
-        %h3.text-lg.font-medium.text-gray-900 Recent Blog Posts
-      .flow-root
+    .admin-content-card
+      .admin-content-card__header
+        %h3.admin-content-card__title Recent Blog Posts
+      .admin-content-card__body
         - recent_posts = BlogPost.recent.limit(5)
         - if recent_posts.any?
           %ul.divide-y.divide-gray-200
@@ -71,7 +73,7 @@
                     = link_to edit_admin_blog_post_path(post), class: "text-sm font-medium text-blue-600 hover:text-blue-500" do
                       = post.title
                     .mt-1.text-sm.text-gray-500
-                      %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-gray-100.text-gray-800
+                      %span.admin-table-item__badge
                         = post.status.humanize
                       - if post.published_at
                         %span.mx-2 •
@@ -79,56 +81,52 @@
                   .text-sm.text-gray-500
                     = pluralize(post.views_count, 'view')
         - else
-          .px-6.py-8.text-center.text-gray-500
-            No blog posts yet
-            .mt-2
+          .admin-empty-state
+            .admin-empty-state__title No blog posts yet
+            .admin-empty-state__description
               = link_to "Create your first post", new_admin_blog_post_path, class: "text-blue-600 hover:text-blue-500"
       
-      .px-6.py-3.bg-gray-50.text-right
+      .admin-content-card__footer
         = link_to "View all posts", admin_blog_posts_path, class: "text-sm font-medium text-blue-600 hover:text-blue-500"
     
     / Quick Actions
-    .bg-white.shadow.rounded-lg
-      .px-6.py-4.border-b.border-gray-200
-        %h3.text-lg.font-medium.text-gray-900 Quick Actions
-      .p-6
+    .admin-content-card
+      .admin-content-card__header
+        %h3.admin-content-card__title Quick Actions
+      .admin-content-card__body
         .space-y-4
-          = link_to new_admin_blog_post_path, 
-            class: "w-full flex items-center justify-center px-4 py-3 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
-            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+          = link_to new_admin_blog_post_path, class: "admin-btn admin-btn--primary w-full" do
+            %svg.admin-btn__icon{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 6v6m0 0v6m0-6h6m-6 0H6" }
             New Blog Post
           
-          = link_to admin_blog_posts_path, 
-            class: "w-full flex items-center justify-center px-4 py-3 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
-            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+          = link_to admin_blog_posts_path, class: "admin-btn admin-btn--outline w-full" do
+            %svg.admin-btn__icon{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H14" }
             Manage Posts
           
-          = link_to root_path, 
-            target: "_blank",
-            class: "w-full flex items-center justify-center px-4 py-3 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
-            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+          = link_to root_path, target: "_blank", class: "admin-btn admin-btn--outline w-full" do
+            %svg.admin-btn__icon{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
             View Live Site
 
-  / Recent Activity (placeholder for future implementation)
-  .bg-white.shadow.rounded-lg
-    .px-6.py-4.border-b.border-gray-200
-      %h3.text-lg.font-medium.text-gray-900 System Status
-    .p-6
+  / System Status
+  .admin-content-card
+    .admin-content-card__header
+      %h3.admin-content-card__title System Status
+    .admin-content-card__body
       .space-y-4
         .flex.items-center.justify-between
           %span.text-sm.text-gray-600 Application Status
-          %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-green-100.text-green-800
+          %span.admin-status-badge.admin-status-badge--online
             Online
         
         .flex.items-center.justify-between
           %span.text-sm.text-gray-600 Database Connection
-          %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-green-100.text-green-800
+          %span.admin-status-badge.admin-status-badge--online
             Connected
         
         .flex.items-center.justify-between
           %span.text-sm.text-gray-600 Rails Environment
-          %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-blue-100.text-blue-800
+          %span.admin-status-badge.admin-status-badge--info
             = Rails.env.humanize

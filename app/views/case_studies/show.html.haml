@@ -1,46 +1,52 @@
 - content_for :title, "#{@case_study.title} - Case Study | Uprising Software"
 - content_for :meta_description, @case_study.excerpt
 
-%section.section.pt-8
+/ Hero Section
+%section.section.section--light
+  .section__container
+    .max-w-4xl.mx-auto.text-center
+      %h1.section__title{data: {testid: "case-study-title"}}
+        = @case_study.title
+      %p.section__subtitle{data: {testid: "case-study-excerpt"}}
+        = @case_study.excerpt
+
+/ Case Study Content
+%section.section.section--dark
   .section__container
     .max-w-4xl.mx-auto
       
-      / Case Study Header
-      .section__header.text-center.mb-12
-        %h1.text-4xl.sm:text-5xl.font-bold.text-white.mb-6{data: {testid: "case-study-title"}}
-          = @case_study.title
-        %p.text-lg.sm:text-xl.text-gray-400.mb-8{data: {testid: "case-study-excerpt"}}
-          = @case_study.excerpt
-
-      / Case Study Content
-      .case-study-content.prose.prose-invert.max-w-none.mb-12{data: {testid: "case-study-content"}}
+      / Main Content
+      .case-study-detail{data: {testid: "case-study-content"}}
         = raw @case_study.content
 
       / Metrics Section
       - if @case_study.metrics.present?
-        .metrics-section.card.p-8.mb-12{data: {testid: "case-study-metrics"}}
-          %h3.text-2xl.font-bold.text-white.mb-6.text-center Key Results
-          .grid.grid-cols-1.md:grid-cols-3.gap-8
+        .metrics-section{data: {testid: "case-study-metrics"}}
+          .metrics-section__header
+            %h3.metrics-section__title Key Results
+          .metrics-section__grid
             - @case_study.metrics.each do |metric|
-              .metric-item.text-center
-                .metric-value.text-3xl.font-bold.text-blue-400.mb-2
+              .metric-item
+                .metric-item__value
                   = metric['value']
-                .metric-label.text-gray-400
+                .metric-item__label
                   = metric['label']
 
       / Technologies Used
       - if @case_study.technologies.present?
-        .technologies-section.mb-12{data: {testid: "case-study-technologies"}}
-          %h3.text-2xl.font-bold.text-white.mb-6 Technologies Used
-          .flex.flex-wrap.gap-3
+        .technologies-section{data: {testid: "case-study-technologies"}}
+          %h3.technologies-section__title Technologies Used
+          .technologies-section__grid
             - @case_study.technologies.each do |tech|
-              .technology-tag.px-4.py-2{class: "bg-gray-800 text-blue-400 rounded-full"}
+              .technology-tag
                 = tech
 
-      / CTA Section
-      .cta-section.text-center
-        %h3.text-2xl.font-bold.text-white.mb-4
-          Ready to achieve similar results?
-        %p.text-lg.text-gray-400.mb-6
-          Let's discuss how our AI-enhanced development can accelerate your project.
-        = link_to "Start Your Project", contact_path, class: "btn-primary"
+/ CTA Section
+%section.cta-section
+  .cta-section__container
+    %h2.cta-section__title Ready to Achieve Similar Results?
+    %p.cta-section__subtitle
+      Let's discuss how our AI-enhanced development can accelerate your project and deliver exceptional results.
+    .cta-section__buttons
+      = link_to "Start Your Project", contact_path, class: "btn-primary text-lg px-8 py-4 glow", data: {testid: "case-study-cta-start"}
+      = link_to "View All Case Studies", case_studies_path, class: "btn-outline text-lg px-8 py-4", data: {testid: "case-study-cta-view-all"}

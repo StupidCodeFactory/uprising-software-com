@@ -2,9 +2,9 @@ class Admin::InquiriesController < Admin::BaseController
   before_action :find_inquiry, only: [:show, :update, :destroy]
 
   def index
-    @inquiries = Inquiry.includes(:inquiry)
+    @inquiries = Inquiry.all
     @inquiries = @inquiries.by_status(params[:status]) if params[:status].present?
-    @inquiries = @inquiries.recent.page(params[:page])
+    @inquiries = @inquiries.recent
     
     @status_counts = {
       all: Inquiry.count,

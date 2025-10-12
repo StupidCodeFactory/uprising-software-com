@@ -12,13 +12,12 @@ RSpec.configure do |config|
     end
   end
 
+  # In Rails 8, system tests share the same thread pool, so we can use transactions
   config.around(:each, type: :system) do |example|
-    DatabaseCleaner.strategy = :truncation
+    DatabaseCleaner.strategy = :transaction
     
     DatabaseCleaner.cleaning do
       example.run
     end
-    
-    DatabaseCleaner.strategy = :transaction
   end
 end

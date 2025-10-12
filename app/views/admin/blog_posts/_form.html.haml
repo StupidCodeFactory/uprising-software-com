@@ -2,13 +2,7 @@
   .grid.grid-cols-1.lg:grid-cols-2.gap-8.h-screen.overflow-hidden
     / Left Panel - Form
     .bg-white.shadow.rounded-lg.p-6.overflow-y-auto
-      = form_with model: [:admin, blog_post], 
-        local: false, 
-        data: { 
-          controller: "autosave lexxy-editor",
-          autosave_url_value: blog_post.persisted? ? admin_blog_post_path(blog_post) : admin_blog_posts_path,
-          lexxy_editor_preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#"
-        } do |form|
+      = form_with model: [:admin, blog_post], local: true, data: { controller: "autosave lexxy-editor", autosave_url_value: blog_post.persisted? ? admin_blog_post_path(blog_post) : admin_blog_posts_path, lexxy_editor_preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#", turbo_frame: "_top" } do |form|
         
         .space-y-6
           / Title
@@ -24,15 +18,7 @@
           / Category
           .form-group
             = form.label :category, class: "block text-sm font-medium text-gray-700 mb-2"
-            = form.select :category, 
-              options_for_select([
-                ['AI in Software Development', 'ai-in-software-development'],
-                ['Technical Deep Dives', 'technical-deep-dives'],
-                ['Industry Best Practices', 'industry-best-practices'],
-                ['Client Success Stories', 'client-success-stories']
-              ], blog_post.category),
-              { prompt: 'Select a category...' },
-              { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+            = form.select :category, options_for_select([['AI in Software Development', 'ai-in-software-development'], ['Technical Deep Dives', 'technical-deep-dives'], ['Industry Best Practices', 'industry-best-practices'], ['Client Success Stories', 'client-success-stories']], blog_post.category), { prompt: 'Select a category...' }, { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
             - if blog_post.errors[:category].any?
               .text-red-500.text-sm.mt-1= blog_post.errors[:category].first
           
@@ -40,15 +26,7 @@
           .form-group
             = form.label :content, class: "block text-sm font-medium text-gray-700 mb-2"
             .lexxy-editor-container.border.border-gray-300.rounded-md.overflow-hidden
-              = form.rich_text_area :content,
-                placeholder: "Start writing your blog post...",
-                class: "min-h-[500px]",
-                data: { 
-                  autosave_target: "field",
-                  lexxy_editor_target: "editor",
-                  action: "input->preview#update keyup->autosave#scheduleAutosave",
-                  preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#"
-                }
+              = form.text_area :content, placeholder: "Start writing your blog post...", class: "min-h-[500px] w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500", data: { autosave_target: "field", lexxy_editor_target: "editor", action: "input->preview#update keyup->autosave#scheduleAutosave", preview_url_value: blog_post.persisted? ? preview_admin_blog_post_path(blog_post) : "#" }
             - if blog_post.errors[:content].any?
               .text-red-500.text-sm.mt-1= blog_post.errors[:content].first
           
@@ -90,7 +68,7 @@
               .form-group
                 = label_tag 'blog_post[seo_metadata][keywords]', 'Keywords', class: "block text-sm font-medium text-gray-700 mb-2"
                 = text_field_tag 'blog_post[seo_metadata][keywords]', 
-                  (blog_post.seo_metadata&.dig('keywords') || []).join(', '),
+                  Array(blog_post.seo_metadata&.dig('keywords')).join(', '),
                   class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500",
                   placeholder: "Comma-separated keywords (e.g., rails, ruby, development)"
           
@@ -109,14 +87,7 @@
             .grid.grid-cols-1.md:grid-cols-2.gap-4
               .form-group
                 = form.label :status, class: "block text-sm font-medium text-gray-700 mb-2"
-                = form.select :status,
-                  options_for_select([
-                    ['Draft', 'draft'],
-                    ['Published', 'published'],
-                    ['Archived', 'archived']
-                  ], blog_post.status),
-                  {},
-                  { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+                = form.select :status, options_for_select([['Draft', 'draft'], ['Published', 'published'], ['Archived', 'archived']], blog_post.status), {}, { class: "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
               
               .form-group
                 = form.label :published_at, class: "block text-sm font-medium text-gray-700 mb-2"

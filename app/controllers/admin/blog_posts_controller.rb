@@ -2,12 +2,25 @@ class Admin::BlogPostsController < Admin::BaseController
   before_action :find_blog_post, only: [:show, :edit, :update, :destroy, :preview]
 
   def index
+    Rails.logger.debug "=== ADMIN BLOG POSTS INDEX DEBUG ==="
+    Rails.logger.debug "Total blog posts in database: #{BlogPost.count}"
+    Rails.logger.debug "All blog posts: #{BlogPost.all.to_a.inspect}"
+    
     @blog_posts = BlogPost.all
+    Rails.logger.debug "After BlogPost.all: #{@blog_posts.count}"
+    
     @blog_posts = @blog_posts.by_category(params[:category]) if params[:category].present?
+    Rails.logger.debug "After category filter: #{@blog_posts.count}"
+    
     @blog_posts = @blog_posts.where(status: params[:status]) if params[:status].present?
-    @blog_posts = @blog_posts.recent.page(params[:page])
+    Rails.logger.debug "After status filter: #{@blog_posts.count}"
+    
+    @blog_posts = @blog_posts.recent
+    Rails.logger.debug "After recent scope: #{@blog_posts.count}"
+    Rails.logger.debug "Final @blog_posts: #{@blog_posts.to_a.inspect}"
     
     @categories = BlogPost.distinct.pluck(:category).compact
+    Rails.logger.debug "Categories: #{@categories.inspect}"
   end
 
   def show
@@ -21,23 +34,9 @@ class Admin::BlogPostsController < Admin::BaseController
     @blog_post = BlogPost.new(blog_post_params)
 
     if @blog_post.save
-      respond_to do |format|
-        format.html { redirect_to admin_blog_post_path(@blog_post), notice: 'Blog post created successfully.' }
-        format.turbo_stream { 
-          render turbo_stream: turbo_stream.redirect(admin_blog_post_path(@blog_post))
-        }
-      end
+      redirect_to admin_blog_post_path(@blog_post), notice: 'Blog post created successfully.'
     else
-      respond_to do |format|
-        format.html { render :new, status: :unprocessable_entity }
-        format.turbo_stream { 
-          render turbo_stream: turbo_stream.replace(
-            'blog-post-form',
-            partial: 'admin/blog_posts/form',
-            locals: { blog_post: @blog_post }
-          )
-        }
-      end
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -46,25 +45,9 @@ class Admin::BlogPostsController < Admin::BaseController
 
   def update
     if @blog_post.update(blog_post_params)
-      respond_to do |format|
-        format.html { redirect_to admin_blog_post_path(@blog_post), notice: 'Blog post updated successfully.' }
-        format.json { render json: { id: @blog_post.id, status: 'success', message: 'Blog post updated successfully.' } }
-        format.turbo_stream { 
-          render turbo_stream: turbo_stream.redirect(admin_blog_post_path(@blog_post))
-        }
-      end
+      redirect_to admin_blog_post_path(@blog_post), notice: 'Blog post updated successfully.'
     else
-      respond_to do |format|
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: { errors: @blog_post.errors, status: 'error' }, status: :unprocessable_entity }
-        format.turbo_stream { 
-          render turbo_stream: turbo_stream.replace(
-            'blog-post-form',
-            partial: 'admin/blog_posts/form',
-            locals: { blog_post: @blog_post }
-          )
-        }
-      end
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -92,6 +75,9 @@ class Admin::BlogPostsController < Admin::BaseController
 
   def find_blog_post
     @blog_post = BlogPost.friendly.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    # Fallback to regular find if friendly find fails (useful for tests)
+    @blog_post = BlogPost.find(params[:id])
   end
 
   def blog_post_params

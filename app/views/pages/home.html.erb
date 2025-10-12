@@ -141,30 +141,30 @@
     <div class="process-grid">
       <div class="process-step">
         <div class="process-step__number">1</div>
-        <h3 class="text-xl font-semibold text-white mb-4">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
           Discovery & Planning
         </h3>
-        <p class="text-gray-400">
+        <p class="text-gray-600">
           We analyze your requirements, technical constraints, and business goals to create a comprehensive development plan.
         </p>
       </div>
 
       <div class="process-step">
         <div class="process-step__number">2</div>
-        <h3 class="text-xl font-semibold text-white mb-4">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
           AI-Enhanced Development
         </h3>
-        <p class="text-gray-400">
+        <p class="text-gray-600">
           Our team uses advanced AI tools for code generation, testing, and optimization while maintaining human oversight for quality.
         </p>
       </div>
 
       <div class="process-step">
         <div class="process-step__number">3</div>
-        <h3 class="text-xl font-semibold text-white mb-4">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
           Deploy & Scale
         </h3>
-        <p class="text-gray-400">
+        <p class="text-gray-600">
           We deploy your application with enterprise-grade infrastructure and provide ongoing support as you scale.
         </p>
       </div>
@@ -211,19 +211,21 @@
         <div class="case-study-card__image case-study-card__image--green">
           <div class="text-center p-6">
             <h4 class="text-2xl font-bold text-white mb-2">Deliveroo</h4>
-            <p class="text-green-100 text-sm">Order Processing Optimization</p>
+            <p class="text-green-100 text-sm">Platform Migration & Modernization</p>
           </div>
         </div>
         <div class="card__body">
-          <h3 class="text-xl font-semibold text-white mb-3">
-            Deliveroo: Scaling to 10M+ Orders
-          </h3>
-          <p class="text-gray-400 mb-6">
-            How we optimized Deliveroo's order processing system to handle 10M+ daily orders with 40% improved performance.
-          </p>
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Order Help Platform Migration
+            </h3>
+            <p class="text-gray-600 mb-1">
+              Migrated Deliveroo's order help section to a new event-driven microservices platform using gRPC Golang services, with phased releases and targeted audience rollouts while maintaining existing features. This modernization enabled the company to rollout advanced AI care services and significantly cut care-related costs.
+            </p>
+          </div>
           <div class="case-study-card__meta">
             <span class="text-blue-400 text-sm font-medium">
-              40% Performance Boost
+              AI Services + Cost Reduction
             </span>
             <%= link_to "Read Case Study", case_studies_path, class: "text-blue-400 hover:text-blue-300 text-sm font-medium", data: { testid: "case-study-cta-deliveroo" } %>
           </div>
@@ -238,12 +240,14 @@
           </div>
         </div>
         <div class="card__body">
-          <h3 class="text-xl font-semibold text-white mb-3">
-            BP: Enterprise Code Review
-          </h3>
-          <p class="text-gray-400 mb-6">
-            Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60%.
-          </p>
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Enterprise Code Review
+            </h3>
+            <p class="text-gray-600 mb-1">
+              Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60%.
+            </p>
+          </div>
           <div class="case-study-card__meta">
             <span class="text-blue-400 text-sm font-medium">
               60% Debt Reduction
@@ -261,12 +265,14 @@
           </div>
         </div>
         <div class="card__body">
-          <h3 class="text-xl font-semibold text-white mb-3">
-            UK Government: Digital Transformation
-          </h3>
-          <p class="text-gray-400 mb-6">
-            Modernized legacy government systems to improve citizen services and reduce operational costs by 50%.
-          </p>
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Digital Transformation
+            </h3>
+            <p class="text-gray-600 mb-1">
+              Modernized legacy government systems to improve citizen services and reduce operational costs by 50%.
+            </p>
+          </div>
           <div class="case-study-card__meta">
             <span class="text-blue-400 text-sm font-medium">
               50% Cost Reduction
@@ -396,16 +402,14 @@
   </div>
 </section>
 
-<!-- Final CTA Section -->
-<section class="section section--full-width section--cta section--last">
-  <div class="section__container text-center py-12">
-    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-      Ready to Accelerate Your Development?
-    </h2>
-    <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-section__container">
+    <h2 class="cta-section__title">Ready to Accelerate Your Development?</h2>
+    <p class="cta-section__subtitle">
       Join innovative companies using AI-enhanced development to ship faster, reduce costs, and scale efficiently.
     </p>
-    <div class="cta-buttons">
+    <div class="cta-section__buttons">
       <%= link_to "Get Started Today", contact_path, class: "btn-primary text-lg px-8 py-4 glow", data: { testid: "final-cta-get-started" } %>
       <%= link_to "Schedule a Call", contact_path, class: "btn-outline text-lg px-8 py-4", data: { testid: "final-cta-schedule-call" } %>
     </div>

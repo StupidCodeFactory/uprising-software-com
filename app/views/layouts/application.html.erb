@@ -7,6 +7,11 @@
 
   <%= yield :head %>
 
+  <!-- Modern Google Fonts - Inter with variable font support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
   <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
 
   <!-- Google Analytics 4 (replace with your GA4 measurement ID) -->
@@ -25,7 +30,7 @@
     <%= javascript_importmap_tags %>
 </head>
 
-<body class="h-full bg-gray-950 text-white font-sans antialiased" data-controller="theme">
+<body class="h-full bg-gray-950 text-white font-sans antialiased text-lg leading-relaxed">
   <header class="header">
     <nav class="nav" data-controller="mobile-menu">
       <div class="nav__container">
@@ -48,15 +53,6 @@
             </div>
           </div>
 
-          <!-- Theme Toggle -->
-          <div class="nav__theme">
-            <button class="nav__theme-toggle" data-action="click->theme#toggle" data-testid="theme-toggle" type="button">
-              <span class="sr-only">Toggle theme</span>
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-              </svg>
-            </button>
-          </div>
 
           <!-- Mobile menu button -->
           <div class="nav__mobile-toggle">

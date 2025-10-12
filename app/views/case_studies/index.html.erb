@@ -2,14 +2,17 @@
 <% content_for :meta_description, "Discover how we've helped companies like Deliveroo, BP, and UK Government accelerate their development, reduce costs, and scale efficiently with AI-enhanced software development." %>
 
 <!-- Hero Section -->
-<section class="case-studies-hero">
-  <div class="case-studies-hero__content">
-    <h1 class="case-studies-hero__title">
-      Client <span class="text-gradient">Success Stories</span>
-    </h1>
-    <p class="case-studies-hero__subtitle">
-      Discover how we've helped companies accelerate their development, reduce costs, and scale efficiently with our AI-enhanced methodology.
-    </p>
+<section class="hero hero--gradient-primary">
+  <div class="hero__background"></div>
+  <div class="hero__container">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        Client <span class="text-gradient">Success Stories</span>
+      </h1>
+      <p class="hero__subtitle">
+        Discover how we've helped companies accelerate their development, reduce costs, and scale efficiently with our AI-enhanced methodology.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -43,14 +46,14 @@
         In-depth looks at how we've transformed businesses through AI-enhanced development.
       </p>
     </div>
-    
+
     <div class="featured-case-studies">
       <!-- Deliveroo Case Study -->
       <div class="featured-case-study" data-testid="featured-case-study-deliveroo">
         <div class="featured-case-study__image featured-case-study__image--deliveroo">
           <div class="featured-case-study__logo">Deliveroo</div>
         </div>
-        
+
         <div class="featured-case-study__content">
           <div class="featured-case-study__badge">
             Performance Optimization
@@ -61,7 +64,7 @@
           <p class="featured-case-study__description">
             How we optimized Deliveroo's order processing system to handle 10M+ daily orders with 40% improved performance and 60% reduced infrastructure costs.
           </p>
-          
+
           <div class="featured-case-study__metrics">
             <div class="featured-case-study__metric">
               <span class="featured-case-study__metric-value">40%</span>
@@ -76,7 +79,7 @@
               <span class="featured-case-study__metric-label">Daily Orders</span>
             </div>
           </div>
-          
+
           <%= link_to "Read Full Case Study", case_study_path("deliveroo-scaling"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-deliveroo" } %>
         </div>
       </div>
@@ -86,7 +89,7 @@
         <div class="featured-case-study__image featured-case-study__image--bp">
           <div class="featured-case-study__logo">BP</div>
         </div>
-        
+
         <div class="featured-case-study__content">
           <div class="featured-case-study__badge">
             Code Modernization
@@ -97,7 +100,7 @@
           <p class="featured-case-study__description">
             Comprehensive code audit and modernization of BP's internal systems, reducing technical debt by 60% and improving security compliance.
           </p>
-          
+
           <div class="featured-case-study__metrics">
             <div class="featured-case-study__metric">
               <span class="featured-case-study__metric-value">60%</span>
@@ -112,7 +115,7 @@
               <span class="featured-case-study__metric-label">Security Compliance</span>
             </div>
           </div>
-          
+
           <%= link_to "Read Full Case Study", case_study_path("bp-code-review"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-bp" } %>
         </div>
       </div>
@@ -122,7 +125,7 @@
         <div class="featured-case-study__image featured-case-study__image--uk-gov">
           <div class="featured-case-study__logo">UK Gov</div>
         </div>
-        
+
         <div class="featured-case-study__content">
           <div class="featured-case-study__badge">
             Digital Transformation
@@ -133,7 +136,7 @@
           <p class="featured-case-study__description">
             Modernized legacy government systems to improve citizen services, reduce operational costs by 50%, and enhance security compliance.
           </p>
-          
+
           <div class="featured-case-study__metrics">
             <div class="featured-case-study__metric">
               <span class="featured-case-study__metric-value">50%</span>
@@ -148,7 +151,7 @@
               <span class="featured-case-study__metric-label">Citizens Served</span>
             </div>
           </div>
-          
+
           <%= link_to "Read Full Case Study", case_study_path("uk-government-transformation"), class: "btn-primary btn--sm", data: { testid: "case-study-cta-uk-government" } %>
         </div>
       </div>
@@ -159,7 +162,7 @@
   <section class="additional-case-studies">
     <h2 class="additional-case-studies__title">More Success Stories</h2>
     <div class="additional-case-studies__grid">
-      
+
       <!-- FinTech Startup Case Study Card -->
       <div class="case-study-card" data-testid="case-study-card-fintech-startup">
         <div class="case-study-card__image">
@@ -238,7 +241,7 @@
   </section>
 
   <!-- Testimonials Section -->
-  <section class="section__container testimonials-section">
+  <section class="section__container testimonials-section pb-20">
     <div class="section__header text-center">
       <h2 class="section__title">What Our Clients Say</h2>
       <p class="section__subtitle">
@@ -312,18 +315,18 @@
       </div>
     </div>
   </section>
-
-  <!-- CTA Section -->
-  <section class="cta-section">
-    <div class="cta-section__container">
-      <h2 class="cta-section__title">Ready to Be Our Next Success Story?</h2>
-      <p class="cta-section__subtitle">
-        Join innovative companies that have accelerated their development and achieved their goals with our AI-enhanced methodology.
-      </p>
-      <div class="cta-section__buttons">
-        <%= link_to "Start Your Project", contact_path, class: "btn-primary btn--lg", data: { testid: "case-studies-cta-start-project" } %>
-        <%= link_to "Schedule Discovery Call", contact_path, class: "btn-outline btn--lg", data: { testid: "case-studies-cta-schedule-call" } %>
-      </div>
-    </div>
-  </section>
 </div>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-section__container">
+    <h2 class="cta-section__title">Ready to Be Our Next Success Story?</h2>
+    <p class="cta-section__subtitle">
+      Join innovative companies that have accelerated their development and achieved their goals with our AI-enhanced methodology.
+    </p>
+    <div class="cta-section__buttons">
+      <%= link_to "Start Your Project", contact_path, class: "btn-primary btn--lg", data: { testid: "case-studies-cta-start-project" } %>
+      <%= link_to "Schedule Discovery Call", contact_path, class: "btn-outline btn--lg", data: { testid: "case-studies-cta-schedule-call" } %>
+    </div>
+  </div>
+</section>

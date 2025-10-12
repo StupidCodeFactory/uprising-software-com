@@ -180,13 +180,21 @@ RSpec.describe 'Visitor browses the site', type: :system do
         case_study_slug = 'deliveroo-scaling'
         visit case_study_path(case_study_slug)
         
-        expect(page).to have_http_status(:ok)
+        # Page should load successfully with title
         expect(page).to have_css('h1')
+        expect(page).to have_content('Scaling Deliveroo\'s Order System')
         
         # Should include specific metrics per PRD requirements
         expect(page).to have_content(/\d+%.*improvement|\d+x.*faster|\d+.*million/)
         
-        capture_full_page_screenshot("case_study_#{case_study_slug}_page")
+        # Should display metrics section
+        expect(page).to have_css('[data-testid="case-study-metrics"]')
+        
+        # Should display technologies used
+        expect(page).to have_css('[data-testid="case-study-technologies"]')
+        
+        # Screenshot disabled temporarily due to driver compatibility
+        # capture_full_page_screenshot("case_study_#{case_study_slug}_page")
       end
     end
   end

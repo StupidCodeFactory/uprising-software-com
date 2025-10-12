@@ -1,156 +1,146 @@
 - content_for :title, "Blog Posts"
 
-.max-w-7xl.mx-auto.px-4.sm:px-6.lg:px-8.py-8
-  .sm:flex.sm:items-center.sm:justify-between.mb-8
-    %div
-      %h1.text-3xl.font-bold.text-gray-900 Blog Posts
-      %p.mt-2.text-sm.text-gray-700 Manage your blog content and track performance
-    .mt-4.sm:mt-0.sm:ml-16.sm:flex-none
-      = link_to new_admin_blog_post_path, 
-        class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
-        %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
-          %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 6v6m0 0v6m0-6h6m-6 0H6" }
-        New Post
+.admin-form-container
+  .admin-form-header
+    .sm:flex.sm:items-center.sm:justify-between
+      %div
+        %h1.admin-form-header__title Blog Posts
+        %p.admin-form-header__subtitle Manage your blog content and track performance
+      .mt-4.sm:mt-0.sm:ml-16.sm:flex-none
+        = link_to new_admin_blog_post_path, class: "admin-btn admin-btn--primary" do
+          %svg.admin-btn__icon{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+            %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 6v6m0 0v6m0-6h6m-6 0H6" }
+          New Post
 
   / Filters and Stats
-  .grid.grid-cols-1.md:grid-cols-4.gap-4.mb-6
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-green-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+  .admin-stats-grid
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--green
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Published
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.published.count
+              %dt.admin-stat-card__label Published
+              %dd.admin-stat-card__value= BlogPost.published.count
     
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-yellow-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--yellow
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Drafts
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.drafted.count
+              %dt.admin-stat-card__label Drafts
+              %dd.admin-stat-card__value= BlogPost.drafted.count
     
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-blue-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--blue
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M15 12a3 3 0 11-6 0 3 3 0 016 0z" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Total Views
-              %dd.text-lg.font-medium.text-gray-900= BlogPost.sum(:views_count)
+              %dt.admin-stat-card__label Total Views
+              %dd.admin-stat-card__value= BlogPost.sum(:views_count)
     
-    .bg-white.overflow-hidden.shadow.rounded-lg
-      .p-5
-        .flex.items-center
-          .flex-shrink-0
-            %svg.w-8.h-8.text-purple-400{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+    .admin-stat-card
+      .admin-stat-card__content
+        .admin-stat-card__inner
+          .admin-stat-card__icon.admin-stat-card__icon--purple
+            %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" }
-          .ml-5.w-0.flex-1
+          .admin-stat-card__data
             %dl
-              %dt.text-sm.font-medium.text-gray-500.truncate Categories
-              %dd.text-lg.font-medium.text-gray-900= @categories.count
+              %dt.admin-stat-card__label Categories
+              %dd.admin-stat-card__value= @categories.count
 
   / Filters
-  .bg-white.shadow.rounded-lg.p-6.mb-6
-    = form_with url: admin_blog_posts_path, method: :get, local: true, class: "flex flex-wrap items-center gap-4" do |form|
-      .flex-1.min-w-0
+  .admin-filters
+    = form_with url: admin_blog_posts_path, method: :get, local: true, class: "admin-filters__form" do |form|
+      .admin-filters__field
         = form.select :category, 
           options_from_collection_for_select(@categories.map { |cat| [blog_post_category_label(cat), cat] }, :second, :first, params[:category]),
           { prompt: 'All Categories' },
-          { class: "block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+          { class: "form-select" }
       
-      .flex-1.min-w-0
-        = form.select :status,
-          options_for_select([
-            ['All Statuses', ''],
-            ['Draft', 'draft'],
-            ['Published', 'published'],
-            ['Archived', 'archived']
-          ], params[:status]),
-          {},
-          { class: "block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" }
+      .admin-filters__field
+        = form.select :status, options_for_select([['All Statuses', ''], ['Draft', 'draft'], ['Published', 'published'], ['Archived', 'archived']], params[:status]), {}, { class: "form-select" }
       
-      .flex.space-x-2
-        = form.submit "Filter", class: "px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        = link_to "Clear", admin_blog_posts_path, class: "px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+      .admin-filters__actions
+        = form.submit "Filter", class: "admin-btn admin-btn--primary"
+        = link_to "Clear", admin_blog_posts_path, class: "admin-btn admin-btn--outline"
 
   / Blog Posts List
-  .bg-white.shadow.overflow-hidden.sm:rounded-md
+  .admin-table-container
     - if @blog_posts.any?
-      %ul.divide-y.divide-gray-200
+      %ul.admin-table-list
         - @blog_posts.each do |post|
-          %li
-            .px-4.py-4.sm:px-6
-              .flex.items-center.justify-between
-                .flex.items-center.min-w-0.flex-1
-                  .flex-shrink-0
-                    - case post.status
-                    - when 'published'
-                      .w-3.h-3.bg-green-400.rounded-full
-                    - when 'draft'
-                      .w-3.h-3.bg-yellow-400.rounded-full
-                    - else
-                      .w-3.h-3.bg-gray-400.rounded-full
-                  
-                  .min-w-0.flex-1.px-4
-                    .flex.items-center.justify-between
-                      %div
-                        = link_to edit_admin_blog_post_path(post), class: "text-lg font-medium text-blue-600 hover:text-blue-500" do
-                          = post.title
-                        .mt-2.flex.items-center.text-sm.text-gray-500
-                          %span.inline-flex.items-center.px-2.py-1.rounded-full.text-xs.font-medium.bg-gray-100.text-gray-800
-                            = blog_post_category_label(post.category)
-                          %span.mx-2 •
-                          %span= post.status.humanize
-                          - if post.published_at
-                            %span.mx-2 •
-                            %span= post.published_at.strftime("%b %d, %Y")
-                      .flex.items-center.space-x-2
-                        .text-sm.text-gray-500
-                          = pluralize(post.views_count, 'view')
-                        .text-sm.text-gray-500
-                          = reading_time_text(post.reading_time)
+          %li.admin-table-item
+            .admin-table-item__content
+              .admin-table-item__main
+                .admin-table-item__status
+                  - case post.status
+                  - when 'published'
+                    .admin-table-item__status-dot.admin-table-item__status-dot--published
+                  - when 'draft'
+                    .admin-table-item__status-dot.admin-table-item__status-dot--draft
+                  - else
+                    .admin-table-item__status-dot.admin-table-item__status-dot--archived
                 
-                .flex.items-center.space-x-2
-                  = link_to blog_post_path(post), 
-                    class: "text-gray-400 hover:text-gray-600",
-                    target: "_blank",
-                    title: "View Post" do
-                    %svg.w-5.h-5{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
-                      %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
-                  
-                  = link_to edit_admin_blog_post_path(post), 
-                    class: "text-blue-400 hover:text-blue-600",
-                    title: "Edit Post" do
-                    %svg.w-5.h-5{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
-                      %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }
-                  
-                  = link_to admin_blog_post_path(post), 
-                    method: :delete,
-                    class: "text-red-400 hover:text-red-600",
-                    title: "Delete Post",
-                    data: { confirm: "Are you sure you want to delete this post?" } do
-                    %svg.w-5.h-5{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
-                      %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" }
+                .admin-table-item__info
+                  .flex.items-center.justify-between
+                    %div
+                      = link_to edit_admin_blog_post_path(post), class: "admin-table-item__title" do
+                        = post.title
+                      .admin-table-item__meta
+                        %span.admin-table-item__badge
+                          = blog_post_category_label(post.category)
+                        %span.mx-2 •
+                        %span= post.status.humanize
+                        - if post.published_at
+                          %span.mx-2 •
+                          %span= post.published_at.strftime("%b %d, %Y")
+                    .flex.items-center.space-x-2
+                      .text-sm.text-gray-500
+                        = pluralize(post.views_count, 'view')
+                      .text-sm.text-gray-500
+                        = reading_time_text(post.reading_time)
+              
+              .admin-table-item__actions
+                = link_to blog_post_path(post), 
+                  class: "admin-table-item__action admin-table-item__action--view",
+                  target: "_blank",
+                  title: "View Post" do
+                  %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+                    %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }
+                
+                = link_to edit_admin_blog_post_path(post), 
+                  class: "admin-table-item__action admin-table-item__action--edit",
+                  title: "Edit Post" do
+                  %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+                    %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }
+                
+                = link_to admin_blog_post_path(post), 
+                  method: :delete,
+                  class: "admin-table-item__action admin-table-item__action--delete",
+                  title: "Delete Post",
+                  data: { confirm: "Are you sure you want to delete this post?" } do
+                  %svg{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+                    %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" }
     - else
-      .text-center.py-12
-        %svg.mx-auto.h-12.w-12.text-gray-400{ fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", "aria-hidden": "true" }
+      .admin-empty-state
+        %svg.admin-empty-state__icon{ fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", "aria-hidden": "true" }
           %path{ "vector-effect": "non-scaling-stroke", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" }
-        %h3.mt-2.text-sm.font-medium.text-gray-900 No blog posts
-        %p.mt-1.text-sm.text-gray-500 Get started by creating a new blog post.
-        .mt-6
-          = link_to new_admin_blog_post_path, 
-            class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do
-            %svg.w-5.h-5.mr-2{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+        %h3.admin-empty-state__title No blog posts
+        %p.admin-empty-state__description Get started by creating a new blog post.
+        .admin-empty-state__action
+          = link_to new_admin_blog_post_path, class: "admin-btn admin-btn--primary" do
+            %svg.admin-btn__icon{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
               %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M12 6v6m0 0v6m0-6h6m-6 0H6" }
             New Blog Post
 

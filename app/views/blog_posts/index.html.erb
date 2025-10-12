@@ -1,12 +1,12 @@
 <% content_for :title, "Technical Insights & Industry Best Practices | Uprising Software" %>
 <% content_for :meta_description, "Expert insights on AI-enhanced development, Rails best practices, technical architecture, and software engineering from the Uprising Software team." %>
 
-<section class="hero hero--page hero--dark">
+<section class="hero hero--gradient-primary">
+  <div class="hero__background"></div>
   <div class="hero__container">
     <div class="hero__content">
-      <h1 class="hero__title hero__title--medium">
-        Technical
-        <span class="text-gradient">Insights</span>
+      <h1 class="hero__title">
+        Technical <span class="text-gradient">Insights</span>
       </h1>
       <p class="hero__subtitle">
         Expert insights on AI-enhanced development, technical best practices, and industry trends from our experienced engineering team.
@@ -16,7 +16,7 @@
 </section>
 
 <!-- Category Filter -->
-<section class="section py-0 mb-8">
+<section class="section">
   <div class="section__container">
     <div class="category-filter">
       <%= link_to blog_posts_path, 
@@ -49,7 +49,7 @@
 </section>
 
 <!-- Blog Posts Grid -->
-<section class="section mt-16 sm:mt-20 lg:mt-24">
+<section class="section">
   <div class="section__container">
     <% if @blog_posts.any? %>
       <!-- Featured Post (if exists) -->
@@ -204,13 +204,13 @@
 </section>
 
 <!-- Newsletter Signup Section -->
-<section class="section mt-16 sm:mt-20 lg:mt-24 bg-gray-900/30">
+<section class="section bg-gradient-to-r from-blue-50 to-indigo-100">
   <div class="section__container">
     <div class="newsletter-section">
-      <h2 class="text-3xl font-bold text-white mb-4">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
         Stay Updated with Latest Insights
       </h2>
-      <p class="text-lg text-gray-400 mb-8">
+      <p class="text-lg text-gray-600 mb-8">
         Get expert technical insights, AI development tips, and industry best practices delivered to your inbox.
       </p>
       
@@ -235,7 +235,7 @@
 
 <!-- Related Content Section -->
 <% if @related_services.any? %>
-  <section class="section mt-16 sm:mt-20 lg:mt-24">
+  <section class="section">
     <div class="section__container">
       <div class="section__header text-center mb-12">
         <h2 class="text-3xl font-bold text-white mb-4">

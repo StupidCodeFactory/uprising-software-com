@@ -1,0 +1,22 @@
+.blog-preview-content
+  .blog-preview-header
+    %h1.text-3xl.font-bold.text-gray-900.mb-4= blog_post.title
+    .blog-preview-meta.flex.items-center.space-x-4.text-sm.text-gray-500.mb-6
+      %span
+        = blog_post_category_label(blog_post.category) if blog_post.category.present?
+      - if blog_post.published_at
+        %span •
+        %time{ datetime: blog_post.published_at.iso8601 }
+          = blog_post.published_at.strftime("%B %d, %Y")
+      %span •
+      %span= reading_time_text(blog_post.reading_time)
+
+  - if blog_post.excerpt.present?
+    .blog-preview-excerpt.text-lg.text-gray-600.mb-8.italic
+      = blog_post.excerpt
+
+  .blog-preview-body.prose.prose-lg.max-w-none
+    - if blog_post.content.present?
+      = simple_format(blog_post.content)
+    - else
+      .text-gray-400.italic No content yet...
